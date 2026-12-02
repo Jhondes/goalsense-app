@@ -35,6 +35,13 @@ export default function Navbar() {
       </span>
     </Link>
 
+    <Link
+  href="/community-picks"
+  className="text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition"
+>
+  Community Picks
+</Link>
+
     {/* Right side */}
     {user ? (
       <div className="flex items-center gap-4">
