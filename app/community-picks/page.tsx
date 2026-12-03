@@ -332,8 +332,21 @@ export default function CommunityPicksPage() {
 
       <div className="max-w-6xl mx-auto space-y-6 sm:space-y-7">
 
-        {/* PAGE HEADER */}
-        <div className="text-center space-y-2">
+        
+{/* BACK TO HOME */}
+<div className="flex justify-start">
+  <Link
+    href="/"
+    className="inline-flex items-center gap-2 rounded-lg border border-gray-800 bg-gray-900 px-3 py-2 text-sm font-medium text-gray-300 transition hover:border-emerald-500/50 hover:text-emerald-400"
+  >
+    <span>←</span>
+    Back to GoalSense Home
+  </Link>
+</div>
+
+{/* PAGE HEADER */}
+<div className="text-center space-y-2">
+
 
           <div className="inline-flex items-center gap-2 text-emerald-400 text-sm font-semibold">
             <Users size={17} />
