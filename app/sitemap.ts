@@ -32,6 +32,11 @@ const pages = [
     changeFrequency: "daily",
     priority: 0.9,
   },
+  {
+  path: "/community-picks",
+  changeFrequency: "daily",
+  priority: 0.8,
+},
 
   // Insights and educational hub
   { path: "/insights", changeFrequency: "weekly", priority: 0.9 },
