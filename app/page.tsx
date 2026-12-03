@@ -19,7 +19,7 @@ import PremiumFeatures from "@/components/PremiumFeatures";
 import ResponsibleGaming from "@/components/ResponsibleGaming";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Brain, Activity } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Activity, UsersRound } from "lucide-react";
 
 
 
@@ -108,8 +108,8 @@ export default function Home() {
     <div className="pointer-events-none absolute -right-8 -top-12 h-32 w-32 rounded-full bg-emerald-500/[0.08] blur-3xl" />
 
     <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-400/15 bg-emerald-400/10 text-emerald-400">
-      <Activity size={23} />
-    </div>
+  <UsersRound size={23} strokeWidth={1.8} />
+</div>
 
     <div className="relative min-w-0 flex-1">
       <div className="mb-1 flex items-center gap-2">
