@@ -40,21 +40,30 @@ function getLocalDate() {
 
 export default function CommunityPicksPage() {
   const [matches, setMatches] = useState<Match[]>([]);
+
   const [voteCounts, setVoteCounts] = useState<
     Record<string, VoteCounts>
   >({});
+
   const [myVotes, setMyVotes] = useState<Record<string, string>>({});
 
   const [userId, setUserId] = useState<string | null>(null);
+
   const [selectedDate, setSelectedDate] = useState(getLocalDate());
   const [selectedLeague, setSelectedLeague] = useState("All");
   const [selectedMarket, setSelectedMarket] = useState("All");
+
+  const [activeTab, setActiveTab] = useState<
+    "all" | "favourites" | "most-voted"
+  >("all");
+
+  const [sortBy, setSortBy] = useState("default");
 
   const [loading, setLoading] = useState(true);
   const [voting, setVoting] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  // Get authenticated user
+  // AUTHENTICATION
   useEffect(() => {
     let mounted = true;
 
@@ -76,7 +85,7 @@ export default function CommunityPicksPage() {
     };
   }, []);
 
-  // Fetch predictions for selected date
+  // FETCH MATCHES
   const fetchMatches = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -97,11 +106,8 @@ export default function CommunityPicksPage() {
       return;
     }
 
-    const fetchedMatches = (data || []) as Match[];
+    setMatches((data || []) as Match[]);
 
-    setMatches(fetchedMatches);
-
-    // Reset filters when changing date
     setSelectedLeague("All");
     setSelectedMarket("All");
 
@@ -112,7 +118,7 @@ export default function CommunityPicksPage() {
     fetchMatches();
   }, [fetchMatches]);
 
-  // Fetch public vote counts and current user's votes
+  // FETCH VOTES
   const fetchVotes = useCallback(async () => {
     if (!matches.length) {
       setVoteCounts({});
@@ -175,7 +181,7 @@ export default function CommunityPicksPage() {
     fetchVotes();
   }, [fetchVotes]);
 
-  // Submit, change or remove a vote
+  // VOTING
   const handleVote = async (
     matchId: string,
     vote: "up" | "down"
@@ -223,7 +229,7 @@ export default function CommunityPicksPage() {
     setVoting(null);
   };
 
-  // Available filters
+  // FILTER OPTIONS
   const leagues = [
     "All",
     ...Array.from(
@@ -238,6 +244,7 @@ export default function CommunityPicksPage() {
     ),
   ];
 
+  // ORIGINAL FILTERS
   const filteredMatches = matches.filter((match) => {
     return (
       (selectedLeague === "All" ||
@@ -247,6 +254,61 @@ export default function CommunityPicksPage() {
     );
   });
 
+  // COMMUNITY DISCOVERY TABS
+  const displayedMatches = filteredMatches
+    .filter((match) => {
+      const votes = voteCounts[match.id] || {
+        up: 0,
+        down: 0,
+      };
+
+      const total = votes.up + votes.down;
+
+      const approval = total
+        ? (votes.up / total) * 100
+        : 0;
+
+      if (activeTab === "favourites") {
+        return total >= 20 && approval >= 80;
+      }
+
+      return true;
+    })
+    .sort((a, b) => {
+      const votesA = voteCounts[a.id] || { up: 0, down: 0 };
+      const votesB = voteCounts[b.id] || { up: 0, down: 0 };
+
+      const totalA = votesA.up + votesA.down;
+      const totalB = votesB.up + votesB.down;
+
+      const approvalA = totalA
+        ? votesA.up / totalA
+        : 0;
+
+      const approvalB = totalB
+        ? votesB.up / totalB
+        : 0;
+
+      if (activeTab === "most-voted") {
+        return totalB - totalA;
+      }
+
+      if (activeTab === "favourites") {
+        return approvalB - approvalA;
+      }
+
+      if (sortBy === "most-voted") {
+        return totalB - totalA;
+      }
+
+      if (sortBy === "highest-approval") {
+        return approvalB - approvalA;
+      }
+
+      return 0;
+    });
+
+  // SUMMARY STATISTICS
   const totalVotes = Object.values(voteCounts).reduce(
     (sum, votes) => sum + votes.up + votes.down,
     0
@@ -257,12 +319,22 @@ export default function CommunityPicksPage() {
     0
   );
 
+  const selectedDateLabel = new Date(
+    `${selectedDate}T00:00:00`
+  ).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
-    <main className="min-h-screen bg-gray-950 text-white px-4 py-8">
-      <div className="max-w-6xl mx-auto space-y-7">
+    <main className="min-h-screen bg-gray-950 text-white px-3 sm:px-4 py-6 sm:py-8">
+
+      <div className="max-w-6xl mx-auto space-y-6 sm:space-y-7">
 
         {/* PAGE HEADER */}
         <div className="text-center space-y-2">
+
           <div className="inline-flex items-center gap-2 text-emerald-400 text-sm font-semibold">
             <Users size={17} />
             GOALSENSE COMMUNITY
@@ -273,39 +345,48 @@ export default function CommunityPicksPage() {
           </h1>
 
           <p className="text-gray-400 text-sm max-w-lg mx-auto">
-            Explore today's football predictions and see what
+            Explore football predictions and see what
             the GoalSense community thinks about each pick.
           </p>
+
         </div>
 
         {/* SUMMARY */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-3 text-center">
-            <p className="text-2xl font-bold text-emerald-400">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+
+          <div className="bg-gray-900 border border-gray-800 rounded-xl p-2.5 sm:p-3 text-center">
+            <p className="text-xl sm:text-2xl font-bold text-emerald-400">
               {matches.length}
             </p>
-            <p className="text-[11px] text-gray-400">Predictions</p>
+            <p className="text-[11px] text-gray-400">
+              Predictions
+            </p>
           </div>
 
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-3 text-center">
-            <p className="text-2xl font-bold text-white">
+          <div className="bg-gray-900 border border-gray-800 rounded-xl p-2.5 sm:p-3 text-center">
+            <p className="text-xl sm:text-2xl font-bold text-white">
               {totalVotes.toLocaleString()}
             </p>
-            <p className="text-[11px] text-gray-400">Total Votes</p>
+            <p className="text-[11px] text-gray-400">
+              Total Votes
+            </p>
           </div>
 
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-3 text-center">
-            <p className="text-2xl font-bold text-emerald-400">
+          <div className="bg-gray-900 border border-gray-800 rounded-xl p-2.5 sm:p-3 text-center">
+            <p className="text-xl sm:text-2xl font-bold text-emerald-400">
               {totalVotes
                 ? Math.round((totalUp / totalVotes) * 100)
                 : 0}%
             </p>
-            <p className="text-[11px] text-gray-400">Community Approval</p>
+            <p className="text-[11px] text-gray-400">
+              Community Approval
+            </p>
           </div>
+
         </div>
 
         {/* DATE AND FILTERS */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-4">
+        <div className="bg-gray-900 border border-gray-800 rounded-xl p-3 sm:p-4 space-y-4">
 
           <div>
             <label className="text-xs text-gray-400 flex items-center gap-2 mb-2">
@@ -322,6 +403,7 @@ export default function CommunityPicksPage() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3">
+
             <div>
               <label className="text-xs text-gray-400 mb-2 block">
                 League
@@ -357,18 +439,21 @@ export default function CommunityPicksPage() {
                 ))}
               </select>
             </div>
+
           </div>
 
           <button
-            onClick={() => {
-              fetchMatches();
-              fetchVotes();
-            }}
-            className="text-xs text-emerald-400 flex items-center gap-2 hover:text-emerald-300"
+            onClick={fetchMatches}
+            disabled={loading}
+            className="text-xs text-emerald-400 flex items-center gap-2 hover:text-emerald-300 disabled:opacity-50 disabled:cursor-not-allowed transition"
           >
-            <RefreshCw size={13} />
-            Refresh predictions
+            <RefreshCw
+              size={13}
+              className={loading ? "animate-spin" : ""}
+            />
+            {loading ? "Refreshing..." : "Refresh predictions"}
           </button>
+
         </div>
 
         {/* ERROR */}
@@ -380,168 +465,334 @@ export default function CommunityPicksPage() {
 
         {/* LOADING */}
         {loading ? (
+
           <div className="text-center py-16 text-gray-400">
             <RefreshCw className="animate-spin mx-auto mb-3" size={25} />
             Loading community predictions...
           </div>
-        ) : filteredMatches.length === 0 ? (
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-10 text-center">
-            <CalendarDays className="mx-auto text-gray-600 mb-3" size={35} />
-            <h3 className="font-semibold text-lg">
-              No Predictions Found
-            </h3>
-            <p className="text-sm text-gray-400 mt-2">
-              No predictions are available for this date and filter.
-            </p>
-          </div>
+
         ) : (
+
           <>
+
+            {/* SECTION HEADER */}
             <div className="flex justify-between items-center">
+
               <h2 className="font-bold text-lg">
-                Today's Predictions
+                {activeTab === "all"
+                  ? `Predictions for ${selectedDateLabel}`
+                  : activeTab === "favourites"
+                  ? "Community Favourites"
+                  : "Most Voted Predictions"}
               </h2>
+
               <span className="text-xs text-gray-400">
-                {filteredMatches.length} picks
+                {displayedMatches.length} picks
               </span>
+
             </div>
 
-            {/* PREDICTION CARDS */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredMatches.map((match) => {
-                const votes = voteCounts[match.id] || {
-                  up: 0,
-                  down: 0,
-                };
+            {/* COMMUNITY DISCOVERY TABS */}
+            <div className="space-y-3">
 
-                const total = votes.up + votes.down;
+              <div className="grid grid-cols-3 gap-2">
 
-                const approval = total
-                  ? Math.round((votes.up / total) * 100)
-                  : 0;
+                <button
+                  onClick={() => setActiveTab("all")}
+                  className={`rounded-lg py-2.5 sm:py-3 px-1.5 sm:px-2 text-[11px] sm:text-sm font-semibold border transition ${
+                    activeTab === "all"
+                      ? "bg-emerald-500/15 border-emerald-500 text-emerald-400"
+                      : "bg-gray-900 border-gray-800 text-gray-400 hover:border-gray-600"
+                  }`}
+                >
+                  All Picks
+                </button>
 
-                const myVote = myVotes[match.id];
+                <button
+                  onClick={() => setActiveTab("favourites")}
+                  className={`rounded-lg py-2.5 sm:py-3 px-1.5 sm:px-2 text-[11px] sm:text-sm font-semibold border transition ${
+                    activeTab === "favourites"
+                      ? "bg-emerald-500/15 border-emerald-500 text-emerald-400"
+                      : "bg-gray-900 border-gray-800 text-gray-400 hover:border-gray-600"
+                  }`}
+                >
+                  🏆 Favourites
+                </button>
 
-                const popular =
-                  total >= 20 && approval >= 80;
+                <button
+                  onClick={() => setActiveTab("most-voted")}
+                  className={`rounded-lg py-2.5 sm:py-3 px-1.5 sm:px-2 text-[11px] sm:text-sm font-semibold border transition ${
+                    activeTab === "most-voted"
+                      ? "bg-emerald-500/15 border-emerald-500 text-emerald-400"
+                      : "bg-gray-900 border-gray-800 text-gray-400 hover:border-gray-600"
+                  }`}
+                >
+                  🔥 Most Voted
+                </button>
 
-                return (
-                  <div
-                    key={match.id}
-                    className="bg-gray-900 border border-gray-800 rounded-xl p-4 hover:border-emerald-500/40 transition space-y-4"
+              </div>
+
+              {activeTab === "all" && (
+                <div className="flex justify-end">
+
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className="bg-gray-900 border border-gray-800 rounded-lg px-3 py-2 text-xs text-gray-300"
                   >
-                    {/* MATCH DETAILS */}
-                    <div>
-                      <div className="flex justify-between gap-2">
-                        <span className="text-[10px] text-gray-500 uppercase tracking-wide">
-                          {match.league}
-                        </span>
+                    <option value="default">Default Order</option>
+                    <option value="most-voted">Most Votes</option>
+                    <option value="highest-approval">Highest Approval</option>
+                  </select>
 
-                        {popular && (
-                          <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
-                            <Trophy size={12} />
-                            Community Favourite
-                          </span>
-                        )}
-                      </div>
+                </div>
+              )}
 
-                      <h3 className="font-bold text-base mt-2">
-                        {match.home_team}
-                        <span className="text-gray-500 mx-2">vs</span>
-                        {match.away_team}
-                      </h3>
-                    </div>
-
-                    {/* PREDICTION */}
-                    <div className="flex items-center justify-between bg-gray-800/70 rounded-lg p-3">
-                      <div>
-                        <p className="text-[10px] text-gray-400">
-                          COMMUNITY PREDICTION
-                        </p>
-                        <p className="text-emerald-400 font-semibold text-sm mt-1">
-                          {match.market}
-                        </p>
-                      </div>
-
-                      <div className="text-right">
-                        <p className="text-[10px] text-gray-400">
-                          ODDS
-                        </p>
-                        <p className="font-bold text-white">
-                          {Number(match.odds).toFixed(2)}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* COMMUNITY VOTES */}
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-xs">
-                        <span className="text-emerald-400">
-                          👍 {votes.up} ({approval}%)
-                        </span>
-
-                        <span className="text-red-400">
-                          👎 {votes.down} ({100 - approval}%)
-                        </span>
-                      </div>
-
-                      <div className="flex h-2 overflow-hidden rounded-full bg-gray-700">
-                        <div
-                          className="bg-emerald-500 transition-all"
-                          style={{ width: `${approval}%` }}
-                        />
-                        <div className="bg-red-500 flex-1" />
-                      </div>
-
-                      <p className="text-[10px] text-gray-500 text-center">
-                        {total} community votes
-                      </p>
-                    </div>
-
-                    {/* VOTING BUTTONS */}
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        disabled={voting === match.id}
-                        onClick={() => handleVote(match.id, "up")}
-                        className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold border transition disabled:opacity-50 ${
-                          myVote === "up"
-                            ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
-                            : "bg-gray-800 border-gray-700 text-gray-300 hover:border-emerald-500 hover:text-emerald-400"
-                        }`}
-                      >
-                        <ThumbsUp size={16} />
-                        {myVote === "up" ? "Voted" : "Thumbs Up"}
-                      </button>
-
-                      <button
-                        disabled={voting === match.id}
-                        onClick={() => handleVote(match.id, "down")}
-                        className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold border transition disabled:opacity-50 ${
-                          myVote === "down"
-                            ? "bg-red-500/20 border-red-500 text-red-400"
-                            : "bg-gray-800 border-gray-700 text-gray-300 hover:border-red-500 hover:text-red-400"
-                        }`}
-                      >
-                        <ThumbsDown size={16} />
-                        {myVote === "down" ? "Voted" : "Thumbs Down"}
-                      </button>
-                    </div>
-
-                    {!userId && (
-                      <p className="text-center text-[11px] text-gray-500">
-                        <Link
-                          href="/login"
-                          className="text-emerald-400 hover:underline"
-                        >
-                          Login
-                        </Link>{" "}
-                        to cast your vote.
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
             </div>
+
+            {/* EMPTY STATE OR PREDICTION CARDS */}
+            {displayedMatches.length === 0 ? (
+
+              <div className="bg-gray-900 border border-gray-800 rounded-2xl p-7 sm:p-10 text-center">
+
+                <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                  <CalendarDays className="text-emerald-400" size={26} />
+                </div>
+
+                <h3 className="font-bold text-lg sm:text-xl text-white">
+                  {matches.length === 0
+                    ? "No Predictions Available"
+                    : activeTab === "favourites"
+                    ? "No Community Favourites Yet"
+                    : "No Matching Predictions"}
+                </h3>
+
+                <p className="text-sm text-gray-400 mt-2 max-w-md mx-auto leading-relaxed">
+                  {matches.length === 0
+                    ? `There are no predictions available for ${selectedDateLabel}. Try selecting another match date.`
+                    : activeTab === "favourites"
+                    ? "Community Favourites appear when a prediction receives at least 20 votes and maintains 80% approval. Check back as more people vote."
+                    : "No predictions match your current league and market filters. Try adjusting your filters to explore more picks."}
+                </p>
+
+                {matches.length === 0 ? (
+
+                  <button
+                    onClick={() => setSelectedDate(getLocalDate())}
+                    className="mt-5 px-5 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm font-semibold hover:border-emerald-500 transition"
+                  >
+                    View Today's Predictions
+                  </button>
+
+                ) : activeTab === "favourites" ? (
+
+                  <button
+                    onClick={() => setActiveTab("all")}
+                    className="mt-5 px-5 py-2.5 rounded-lg bg-emerald-500 text-black text-sm font-bold hover:bg-emerald-400 transition"
+                  >
+                    Explore All Picks
+                  </button>
+
+                ) : (
+
+                  <button
+                    onClick={() => {
+                      setSelectedLeague("All");
+                      setSelectedMarket("All");
+                    }}
+                    className="mt-5 px-5 py-2.5 rounded-lg bg-gray-800 border border-gray-700 text-white text-sm font-semibold hover:border-emerald-500 transition"
+                  >
+                    Clear Filters
+                  </button>
+
+                )}
+
+              </div>
+
+            ) : (
+
+              /* PREDICTION CARDS */
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                {displayedMatches.map((match) => {
+
+                  const votes = voteCounts[match.id] || {
+                    up: 0,
+                    down: 0,
+                  };
+
+                  const total = votes.up + votes.down;
+
+                  const approval = total
+                    ? Math.round((votes.up / total) * 100)
+                    : 0;
+
+                  const myVote = myVotes[match.id];
+
+                  const popular =
+                    total >= 20 && approval >= 80;
+
+                  return (
+
+                    <div
+                      key={match.id}
+                      className="bg-gray-900 border border-gray-800 rounded-xl p-3.5 sm:p-4 hover:border-emerald-500/40 transition-all duration-200 space-y-4"
+                    >
+
+                      {/* MATCH DETAILS */}
+                      <div>
+
+                        <div className="flex justify-between gap-2">
+
+                          <span className="text-[10px] text-gray-500 uppercase tracking-wide">
+                            {match.league}
+                          </span>
+
+                          {popular && (
+                            <span className="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+                              <Trophy size={12} />
+                              Community Favourite
+                            </span>
+                          )}
+
+                        </div>
+
+                        <h3 className="font-bold text-base mt-2">
+                          {match.home_team}
+                          <span className="text-gray-500 mx-2">
+                            vs
+                          </span>
+                          {match.away_team}
+                        </h3>
+
+                      </div>
+
+                      {/* PREDICTION */}
+                      <div className="flex items-center justify-between bg-gray-800/70 rounded-lg p-3">
+
+                        <div>
+                          <p className="text-[10px] text-gray-400">
+                            COMMUNITY PREDICTION
+                          </p>
+
+                          <p className="text-emerald-400 font-semibold text-sm mt-1">
+                            {match.market}
+                          </p>
+                        </div>
+
+                        <div className="text-right">
+                          <p className="text-[10px] text-gray-400">
+                            ODDS
+                          </p>
+
+                          <p className="font-bold text-white">
+                            {Number(match.odds).toFixed(2)}
+                          </p>
+                        </div>
+
+                      </div>
+
+                      {/* COMMUNITY VOTES */}
+                      <div className="space-y-2">
+
+                        <div className="flex justify-between text-xs">
+
+                          <span className="text-emerald-400">
+                            👍 {votes.up} ({approval}%)
+                          </span>
+
+                          <span className="text-red-400">
+                            👎 {votes.down} ({total ? 100 - approval : 0}%)
+                          </span>
+
+                        </div>
+
+                        <div className="flex h-2 overflow-hidden rounded-full bg-gray-700">
+
+                          <div
+                            className="bg-emerald-500 transition-all"
+                            style={{ width: `${approval}%` }}
+                          />
+
+                          <div
+                            className="bg-red-500 transition-all"
+                            style={{
+                              width: total ? `${100 - approval}%` : "0%",
+                            }}
+                          />
+
+                        </div>
+
+                        <p className="text-[10px] text-gray-500 text-center">
+                          {total} community votes
+                        </p>
+
+                      </div>
+
+                      {/* VOTING BUTTONS */}
+                      <div className="grid grid-cols-2 gap-2">
+
+                        <button
+                          disabled={voting === match.id}
+                          onClick={() => handleVote(match.id, "up")}
+                          className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold border transition disabled:opacity-50 ${
+                            myVote === "up"
+                              ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
+                              : "bg-gray-800 border-gray-700 text-gray-300 hover:border-emerald-500 hover:text-emerald-400"
+                          }`}
+                        >
+                          <ThumbsUp size={16} />
+                          {voting === match.id
+                            ? "Saving..."
+                            : myVote === "up"
+                            ? "Voted"
+                            : "Thumbs Up"}
+                        </button>
+
+                        <button
+                          disabled={voting === match.id}
+                          onClick={() => handleVote(match.id, "down")}
+                          className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold border transition disabled:opacity-50 ${
+                            myVote === "down"
+                              ? "bg-red-500/20 border-red-500 text-red-400"
+                              : "bg-gray-800 border-gray-700 text-gray-300 hover:border-red-500 hover:text-red-400"
+                          }`}
+                        >
+                          <ThumbsDown size={16} />
+                          {voting === match.id
+                            ? "Saving..."
+                            : myVote === "down"
+                            ? "Voted"
+                            : "Thumbs Down"}
+                        </button>
+
+                      </div>
+
+                      {!userId && (
+                        <p className="text-center text-[11px] text-gray-500">
+
+                          <Link
+                            href="/login"
+                            className="text-emerald-400 hover:underline"
+                          >
+                            Login
+                          </Link>{" "}
+                          to cast your vote.
+
+                        </p>
+                      )}
+
+                    </div>
+
+                  );
+                })}
+
+              </div>
+
+            )}
+
           </>
+
         )}
 
         <p className="text-center text-xs text-gray-500 pt-4">
@@ -549,6 +800,7 @@ export default function CommunityPicksPage() {
         </p>
 
       </div>
+
     </main>
   );
 }
