@@ -1,6 +1,7 @@
 
 "use client";
-
+import { useUser } from "@/context/UserContext";
+import { Lock, Crown } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -39,6 +40,20 @@ function getLocalDate() {
 }
 
 export default function CommunityPicksPage() {
+
+  // PREMIUM ACCESS
+  const {
+  hasPremium,
+  loading: userLoading,
+} = useUser();
+
+  const isPremiumMarket = (market: string) => {
+    const premiumMarkets = ["Over 2.5", "BTTS"];
+
+    return premiumMarkets.includes(market?.trim());
+  };
+
+  // EXISTING STATES
   const [matches, setMatches] = useState<Match[]>([]);
 
   const [voteCounts, setVoteCounts] = useState<
@@ -187,11 +202,26 @@ export default function CommunityPicksPage() {
     vote: "up" | "down"
   ) => {
     if (!userId) {
-      window.location.href = "/login";
-      return;
-    }
+  window.location.href = "/login";
+  return;
+}
 
-    if (voting) return;
+if (userLoading) return;
+
+const selectedMatch = matches.find(
+  (match) => match.id === matchId
+);
+
+if (
+  selectedMatch &&
+  isPremiumMarket(selectedMatch.market) &&
+  !hasPremium
+) {
+  setError("This is a Premium prediction. Upgrade to vote.");
+  return;
+}
+
+if (voting) return;
 
     setVoting(matchId);
     setError("");
@@ -642,6 +672,10 @@ export default function CommunityPicksPage() {
 
                   const myVote = myVotes[match.id];
 
+                  const lockedPremium =
+  isPremiumMarket(match.market) &&
+  (userLoading || !hasPremium);
+
                   const popular =
                     total >= 20 && approval >= 80;
 
@@ -681,29 +715,44 @@ export default function CommunityPicksPage() {
                       </div>
 
                       {/* PREDICTION */}
-                      <div className="flex items-center justify-between bg-gray-800/70 rounded-lg p-3">
+<div className="bg-gray-800/70 rounded-lg p-3">
+  {lockedPremium ? (
+    <div className="flex items-center justify-between gap-3">
+      <div>
+        <p className="text-[10px] text-gray-400">
+          PREMIUM PREDICTION
+        </p>
+        <p className="text-emerald-400 font-semibold text-sm mt-1 flex items-center gap-2">
+          <Lock size={14} />
+          Locked Market
+        </p>
+      </div>
 
-                        <div>
-                          <p className="text-[10px] text-gray-400">
-                            COMMUNITY PREDICTION
-                          </p>
+      <div className="text-right">
+        <p className="text-[10px] text-gray-400">ODDS</p>
+        <p className="font-bold text-gray-500">••••</p>
+      </div>
+    </div>
+  ) : (
+    <div className="flex items-center justify-between">
+      <div>
+        <p className="text-[10px] text-gray-400">
+          COMMUNITY PREDICTION
+        </p>
+        <p className="text-emerald-400 font-semibold text-sm mt-1">
+          {match.market}
+        </p>
+      </div>
 
-                          <p className="text-emerald-400 font-semibold text-sm mt-1">
-                            {match.market}
-                          </p>
-                        </div>
-
-                        <div className="text-right">
-                          <p className="text-[10px] text-gray-400">
-                            ODDS
-                          </p>
-
-                          <p className="font-bold text-white">
-                            {Number(match.odds).toFixed(2)}
-                          </p>
-                        </div>
-
-                      </div>
+      <div className="text-right">
+        <p className="text-[10px] text-gray-400">ODDS</p>
+        <p className="font-bold text-white">
+          {Number(match.odds).toFixed(2)}
+        </p>
+      </div>
+    </div>
+  )}
+</div>
 
                       {/* COMMUNITY VOTES */}
                       <div className="space-y-2">
@@ -743,60 +792,67 @@ export default function CommunityPicksPage() {
                       </div>
 
                       {/* VOTING BUTTONS */}
-                      <div className="grid grid-cols-2 gap-2">
+{lockedPremium ? (
+  <Link
+    href="/pricing"
+    className="flex items-center justify-center gap-2 w-full rounded-lg py-3 bg-emerald-500 text-black text-sm font-bold hover:bg-emerald-400 transition"
+  >
+    <Crown size={16} />
+    Upgrade to Premium
+  </Link>
+) : (
+  <>
+    <div className="grid grid-cols-2 gap-2">
+      <button
+        disabled={voting === match.id}
+        onClick={() => handleVote(match.id, "up")}
+        className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold border transition disabled:opacity-50 ${
+          myVote === "up"
+            ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
+            : "bg-gray-800 border-gray-700 text-gray-300 hover:border-emerald-500 hover:text-emerald-400"
+        }`}
+      >
+        <ThumbsUp size={16} />
+        {voting === match.id
+          ? "Saving..."
+          : myVote === "up"
+          ? "Voted"
+          : "Thumbs Up"}
+      </button>
 
-                        <button
-                          disabled={voting === match.id}
-                          onClick={() => handleVote(match.id, "up")}
-                          className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold border transition disabled:opacity-50 ${
-                            myVote === "up"
-                              ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
-                              : "bg-gray-800 border-gray-700 text-gray-300 hover:border-emerald-500 hover:text-emerald-400"
-                          }`}
-                        >
-                          <ThumbsUp size={16} />
-                          {voting === match.id
-                            ? "Saving..."
-                            : myVote === "up"
-                            ? "Voted"
-                            : "Thumbs Up"}
-                        </button>
+      <button
+        disabled={voting === match.id}
+        onClick={() => handleVote(match.id, "down")}
+        className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold border transition disabled:opacity-50 ${
+          myVote === "down"
+            ? "bg-red-500/20 border-red-500 text-red-400"
+            : "bg-gray-800 border-gray-700 text-gray-300 hover:border-red-500 hover:text-red-400"
+        }`}
+      >
+        <ThumbsDown size={16} />
+        {voting === match.id
+          ? "Saving..."
+          : myVote === "down"
+          ? "Voted"
+          : "Thumbs Down"}
+      </button>
+    </div>
 
-                        <button
-                          disabled={voting === match.id}
-                          onClick={() => handleVote(match.id, "down")}
-                          className={`flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold border transition disabled:opacity-50 ${
-                            myVote === "down"
-                              ? "bg-red-500/20 border-red-500 text-red-400"
-                              : "bg-gray-800 border-gray-700 text-gray-300 hover:border-red-500 hover:text-red-400"
-                          }`}
-                        >
-                          <ThumbsDown size={16} />
-                          {voting === match.id
-                            ? "Saving..."
-                            : myVote === "down"
-                            ? "Voted"
-                            : "Thumbs Down"}
-                        </button>
-
-                      </div>
-
-                      {!userId && (
-                        <p className="text-center text-[11px] text-gray-500">
-
-                          <Link
-                            href="/login"
-                            className="text-emerald-400 hover:underline"
-                          >
-                            Login
-                          </Link>{" "}
-                          to cast your vote.
-
-                        </p>
-                      )}
+    {!userId && (
+      <p className="text-center text-[11px] text-gray-500">
+        <Link
+          href="/login"
+          className="text-emerald-400 hover:underline"
+        >
+          Login
+        </Link>{" "}
+        to cast your vote.
+      </p>
+    )}
+  </>
+)}
 
                     </div>
-
                   );
                 })}
 
