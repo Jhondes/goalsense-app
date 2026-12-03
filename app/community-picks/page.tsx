@@ -13,6 +13,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
+import PredictionComments from "@/components/PredictionComments";
 
 type Match = {
   id: string;
@@ -851,6 +852,13 @@ if (voting) return;
     )}
   </>
 )}
+
+{/* PREDICTION COMMENTS */}
+<PredictionComments
+  matchId={match.id}
+  userId={userId}
+  isLocked={lockedPremium}
+/>
 
                     </div>
                   );
