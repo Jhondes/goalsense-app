@@ -438,11 +438,11 @@ if (voting) return;
             </label>
 
             <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              className="w-full sm:w-auto bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white"
-            />
+  type="date"
+  value={selectedDate}
+  onChange={(e) => setSelectedDate(e.target.value)}
+  className="block w-full sm:w-auto min-w-0 max-w-full box-border appearance-none bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white"
+/>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3">
