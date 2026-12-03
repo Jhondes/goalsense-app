@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { supabase } from "@/lib/supabaseClient";
 import { useUser } from "@/context/UserContext";
+import { UsersRound } from "lucide-react";
 
 export default function Navbar() {
   const { user, hasPremium, premiumExpiryText } = useUser();
@@ -43,11 +44,12 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-6">
           <Link
-            href="/community-picks"
-            className="text-sm font-semibold text-emerald-400 transition hover:text-emerald-300"
-          >
-            Community Picks
-          </Link>
+  href="/community-picks"
+  className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 transition hover:text-emerald-300"
+>
+  <UsersRound size={17} strokeWidth={1.9} />
+  Community Picks
+</Link>
 
           {user ? (
             <div className="flex items-center gap-4">
@@ -127,13 +129,16 @@ export default function Navbar() {
           <div className="mx-auto max-w-7xl space-y-3">
 
             <Link
-              href="/community-picks"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center justify-between rounded-xl bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-400 transition hover:bg-emerald-500/15"
-            >
-              Community Picks
-              <span>→</span>
-            </Link>
+  href="/community-picks"
+  onClick={() => setMenuOpen(false)}
+  className="flex items-center justify-between rounded-xl bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-400 transition hover:bg-emerald-500/15"
+>
+  <span className="flex items-center gap-2">
+    <UsersRound size={18} strokeWidth={1.9} />
+    Community Picks
+  </span>
+  <span>→</span>
+</Link>
 
             {user ? (
               <>
