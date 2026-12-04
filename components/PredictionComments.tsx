@@ -17,12 +17,16 @@ type Props = {
   matchId: string;
   userId: string | null;
   isLocked: boolean;
+  commentCount: number;
+  onCountChange: (count: number) => void;
 };
 
 export default function PredictionComments({
   matchId,
   userId,
   isLocked,
+  commentCount,
+  onCountChange,
 }: Props) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [content, setContent] = useState("");
@@ -46,8 +50,11 @@ export default function PredictionComments({
       console.error("Comments loading error:", error);
       setError("Unable to load comments. Please try again.");
     } else {
-      setComments((data || []) as Comment[]);
-      setLoaded(true);
+      const loadedComments = (data || []) as Comment[];
+
+setComments(loadedComments);
+onCountChange(loadedComments.length);
+setLoaded(true);
     }
 
     setLoading(false);
@@ -93,9 +100,9 @@ export default function PredictionComments({
           : "Your comment could not be posted. Please try again."
       );
     } else {
-      setContent("");
-      await loadComments();
-    }
+  setContent("");
+  await loadComments();
+}
 
     setSubmitting(false);
   };
@@ -119,9 +126,15 @@ export default function PredictionComments({
       return;
     }
 
-    setComments((current) =>
-      current.filter((comment) => comment.id !== commentId)
-    );
+    setComments((current) => {
+  const updatedComments = current.filter(
+    (comment) => comment.id !== commentId
+  );
+
+  onCountChange(updatedComments.length);
+
+  return updatedComments;
+});
   };
 
   return (
@@ -132,9 +145,13 @@ export default function PredictionComments({
         className="flex w-full items-center justify-between text-sm text-gray-300 hover:text-emerald-400 transition"
       >
         <span className="flex items-center gap-2">
-          <MessageCircle size={16} />
-          Discussion
-        </span>
+  <MessageCircle size={16} />
+  Discussion
+
+  <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-400">
+    {commentCount}
+  </span>
+</span>
 
         <span className="text-xs text-gray-500">
           {expanded ? "Hide" : "View comments"}

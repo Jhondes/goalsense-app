@@ -63,6 +63,10 @@ export default function CommunityPicksPage() {
 
   const [myVotes, setMyVotes] = useState<Record<string, string>>({});
 
+  const [commentCounts, setCommentCounts] = useState<
+  Record<string, number>
+>({});
+
   const [userId, setUserId] = useState<string | null>(null);
 
   const [selectedDate, setSelectedDate] = useState(getLocalDate());
@@ -196,6 +200,42 @@ export default function CommunityPicksPage() {
   useEffect(() => {
     fetchVotes();
   }, [fetchVotes]);
+
+  // FETCH COMMENT COUNTS
+const fetchCommentCounts = useCallback(async () => {
+  if (!matches.length) {
+    setCommentCounts({});
+    return;
+  }
+
+  const ids = matches.map((match) => match.id);
+
+  const { data, error } = await supabase.rpc(
+    "get_prediction_comment_counts",
+    { p_match_ids: ids }
+  );
+
+  if (error) {
+    console.error("Comment count error:", error);
+    return;
+  }
+
+  const countMap: Record<string, number> = {};
+
+  ids.forEach((id) => {
+    countMap[id] = 0;
+  });
+
+  (data || []).forEach((item: any) => {
+    countMap[item.match_id] = Number(item.comment_count);
+  });
+
+  setCommentCounts(countMap);
+}, [matches]);
+
+useEffect(() => {
+  fetchCommentCounts();
+}, [fetchCommentCounts]);
 
   // VOTING
   const handleVote = async (
@@ -858,6 +898,13 @@ if (voting) return;
   matchId={match.id}
   userId={userId}
   isLocked={lockedPremium}
+  commentCount={commentCounts[match.id] || 0}
+  onCountChange={(count) =>
+    setCommentCounts((current) => ({
+      ...current,
+      [match.id]: count,
+    }))
+  }
 />
 
                     </div>
