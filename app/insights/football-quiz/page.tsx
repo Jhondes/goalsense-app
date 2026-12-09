@@ -95,7 +95,7 @@ const questionBank = [
     id: "rules-004",
     category: "FOOTBALL RULES",
     difficulty: "Expert",
-    question: "Which official is primarily responsible for deciding whether a player is offside?",
+    question: "Which official is primarily responsible for signalling a potential offside offence?",
     options: [
       "The fourth official",
       "The assistant referee",
@@ -1479,6 +1479,831 @@ const questionBank = [
     explanation: "A match may not continue if either team has fewer than seven players."
   },
 
+
+  // ==========================================
+  // BATCH 1 — GOALSENSE QUIZ EXPANSION
+  // ==========================================
+
+  // NIGERIAN FOOTBALL (10 QUESTIONS)
+
+  {
+    id: "nigeria-001",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Beginner",
+    question: "In which year did Nigeria make its first appearance at the FIFA Men's World Cup?",
+    options: ["1990", "1994", "1998", "2002"],
+    answer: 1,
+    explanation: "Nigeria made its World Cup debut at USA 1994 and reached the Round of 16."
+  },
+  {
+    id: "nigeria-002",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Who scored Nigeria's first-ever FIFA World Cup goal?",
+    options: ["Rashidi Yekini", "Daniel Amokachi", "Emmanuel Amunike", "Samson Siasia"],
+    answer: 0,
+    explanation: "Rashidi Yekini scored Nigeria's historic first World Cup goal against Bulgaria in 1994."
+  },
+  {
+    id: "nigeria-003",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which country did Nigeria defeat in the final to win its first AFCON title in 1980?",
+    options: ["Ghana", "Cameroon", "Algeria", "Morocco"],
+    answer: 2,
+    explanation: "Nigeria defeated Algeria 3–0 in Lagos to win its first Africa Cup of Nations title in 1980."
+  },
+  {
+    id: "nigeria-004",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which country did Nigeria defeat in the final of the 1996 Olympic men's football tournament?",
+    options: ["Brazil", "Argentina", "Germany", "Spain"],
+    answer: 1,
+    explanation: "Nigeria defeated Argentina 3–2 in the Atlanta 1996 final to win Olympic gold."
+  },
+  {
+    id: "nigeria-005",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Expert",
+    question: "At which FIFA Women's World Cup did Nigeria become the first African team to reach the quarter-finals?",
+    options: ["1991", "1995", "1999", "2003"],
+    answer: 2,
+    explanation: "The Super Falcons reached the quarter-finals at USA 1999, becoming the first African team to achieve the feat."
+  },
+  {
+    id: "nigeria-006",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which country did Nigeria defeat to record its first-ever FIFA Women's World Cup victory?",
+    options: ["Korea DPR", "Norway", "Brazil", "Australia"],
+    answer: 0,
+    explanation: "Nigeria defeated Korea DPR 2–1 at USA 1999 to record its first Women's World Cup victory."
+  },
+  {
+    id: "nigeria-007",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Expert",
+    question: "In which year did Nigeria win its first CAF U-20 Africa Cup of Nations title?",
+    options: ["1979", "1981", "1983", "1985"],
+    answer: 2,
+    explanation: "Nigeria won its first U-20 African championship in 1983."
+  },
+  {
+    id: "nigeria-008",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Beginner",
+    question: "Which country did Nigeria defeat 3–0 in its opening match at the 1994 FIFA World Cup?",
+    options: ["Argentina", "Bulgaria", "Greece", "Italy"],
+    answer: 1,
+    explanation: "Nigeria began its 1994 World Cup campaign with a 3–0 victory over Bulgaria."
+  },
+  {
+    id: "nigeria-009",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Expert",
+    question: "Which country eliminated Nigeria from the Round of 16 at the 1994 FIFA World Cup?",
+    options: ["Germany", "Brazil", "Italy", "Spain"],
+    answer: 2,
+    explanation: "Italy eliminated Nigeria 2–1 after extra time in the 1994 World Cup Round of 16."
+  },
+  {
+    id: "nigeria-010",
+    category: "NIGERIAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which country did Nigeria defeat in the final to win the 2013 Africa Cup of Nations?",
+    options: ["Ivory Coast", "Burkina Faso", "Mali", "Ghana"],
+    answer: 1,
+    explanation: "Nigeria defeated Burkina Faso 1–0 in Johannesburg to win its third AFCON title in 2013."
+  },
+
+  // AFRICAN CLUB FOOTBALL (10 QUESTIONS)
+
+  {
+    id: "cafclub-001",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Beginner",
+    question: "Which Nigerian club won back-to-back CAF Champions League titles in 2003 and 2004?",
+    options: ["Enugu Rangers", "Kano Pillars", "Enyimba", "Shooting Stars"],
+    answer: 2,
+    explanation: "Enyimba won consecutive CAF Champions League titles in 2003 and 2004, making Nigerian football history."
+  },
+  {
+    id: "cafclub-002",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Intermediate",
+    question: "As of 2026, which club holds the record for the most CAF Champions League titles?",
+    options: ["Zamalek", "TP Mazembe", "Al Ahly", "Esperance"],
+    answer: 2,
+    explanation: "Egyptian giants Al Ahly hold the record with 12 CAF Champions League titles."
+  },
+  {
+    id: "cafclub-003",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Expert",
+    question: "Which club won the inaugural African Cup of Champions Clubs in 1964?",
+    options: ["Al Ahly", "Oryx Douala", "Asante Kotoko", "TP Mazembe"],
+    answer: 1,
+    explanation: "Cameroon's Oryx Douala won the inaugural edition of the African Cup of Champions Clubs in 1964."
+  },
+  {
+    id: "cafclub-004",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which South African club won the CAF Champions League in 2016?",
+    options: ["Orlando Pirates", "Kaizer Chiefs", "Mamelodi Sundowns", "SuperSport United"],
+    answer: 2,
+    explanation: "Mamelodi Sundowns won their first CAF Champions League title in 2016."
+  },
+  {
+    id: "cafclub-005",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Beginner",
+    question: "Which South African club won the CAF Champions League in 1995?",
+    options: ["Mamelodi Sundowns", "Orlando Pirates", "Kaizer Chiefs", "Ajax Cape Town"],
+    answer: 1,
+    explanation: "Orlando Pirates defeated ASEC Mimosas to win the 1995 African Champions Cup."
+  },
+  {
+    id: "cafclub-006",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which Ghanaian club won the CAF Champions League in 2000?",
+    options: ["Asante Kotoko", "Hearts of Oak", "Accra Lions", "Medeama"],
+    answer: 1,
+    explanation: "Hearts of Oak won the 2000 CAF Champions League after defeating Espérance in the final."
+  },
+  {
+    id: "cafclub-007",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Expert",
+    question: "Which Egyptian club won its first CAF Champions League title in 2025?",
+    options: ["Zamalek", "Ismaily", "Pyramids FC", "Al Masry"],
+    answer: 2,
+    explanation: "Pyramids FC won its first CAF Champions League title in 2025."
+  },
+  {
+    id: "cafclub-008",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Asante Kotoko, a two-time African Champions Cup winner, is from which country?",
+    options: ["Nigeria", "Ghana", "Cameroon", "Senegal"],
+    answer: 1,
+    explanation: "Asante Kotoko is a Ghanaian club that won the African Champions Cup in 1970 and 1983."
+  },
+  {
+    id: "cafclub-009",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Beginner",
+    question: "TP Mazembe is a famous football club from which country?",
+    options: ["DR Congo", "Ghana", "Morocco", "Egypt"],
+    answer: 0,
+    explanation: "TP Mazembe is based in Lubumbashi in the Democratic Republic of the Congo."
+  },
+  {
+    id: "cafclub-010",
+    category: "AFRICAN CLUB FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which Moroccan club won the CAF Champions League in 1999?",
+    options: ["Wydad Casablanca", "FAR Rabat", "Raja Casablanca", "FUS Rabat"],
+    answer: 2,
+    explanation: "Raja Casablanca won the 1999 African Champions League title."
+  },
+
+  // EUROPEAN FOOTBALL (10 QUESTIONS)
+
+  {
+    id: "europe-001",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Beginner",
+    question: "Which club won the first Bundesliga title in the 1963/64 season?",
+    options: ["Bayern Munich", "Borussia Dortmund", "Cologne", "Hamburg"],
+    answer: 2,
+    explanation: "Cologne became the inaugural Bundesliga champions in the 1963/64 season."
+  },
+  {
+    id: "europe-002",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "In which year did Germany's Bundesliga begin?",
+    options: ["1958", "1960", "1963", "1966"],
+    answer: 2,
+    explanation: "The Bundesliga began in 1963 as Germany's nationwide professional league."
+  },
+  {
+    id: "europe-003",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Beginner",
+    question: "Which club won the first five European Cup titles?",
+    options: ["AC Milan", "Real Madrid", "Liverpool", "Benfica"],
+    answer: 1,
+    explanation: "Real Madrid won the first five European Cup editions between 1956 and 1960."
+  },
+  {
+    id: "europe-004",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which Dutch club won three consecutive European Cups between 1971 and 1973?",
+    options: ["PSV Eindhoven", "Feyenoord", "Ajax", "AZ Alkmaar"],
+    answer: 2,
+    explanation: "Ajax dominated European football by winning three consecutive European Cups from 1971 to 1973."
+  },
+  {
+    id: "europe-005",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which German club won three consecutive European Cups between 1974 and 1976?",
+    options: ["Borussia Dortmund", "Hamburg", "Bayern Munich", "Borussia Mönchengladbach"],
+    answer: 2,
+    explanation: "Bayern Munich won three consecutive European Cups between 1974 and 1976."
+  },
+  {
+    id: "europe-006",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Expert",
+    question: "Which club became the first British team to win the European Cup?",
+    options: ["Liverpool", "Manchester United", "Celtic", "Nottingham Forest"],
+    answer: 2,
+    explanation: "Celtic became the first British club to win the European Cup when they triumphed in 1967."
+  },
+  {
+    id: "europe-007",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which club became the first English team to win the European Cup?",
+    options: ["Liverpool", "Manchester United", "Chelsea", "Aston Villa"],
+    answer: 1,
+    explanation: "Manchester United became the first English European Cup winners in 1968."
+  },
+  {
+    id: "europe-008",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Expert",
+    question: "Which Portuguese club became the first from its country to win the European Cup?",
+    options: ["Porto", "Sporting CP", "Benfica", "Braga"],
+    answer: 2,
+    explanation: "Benfica became the first Portuguese European Cup winners in 1961."
+  },
+  {
+    id: "europe-009",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which club became the first Dutch team to win the European Cup?",
+    options: ["Ajax", "PSV Eindhoven", "Feyenoord", "Twente"],
+    answer: 2,
+    explanation: "Feyenoord became the first Dutch European Cup winners in 1970."
+  },
+  {
+    id: "europe-010",
+    category: "EUROPEAN FOOTBALL",
+    difficulty: "Expert",
+    question: "Which club won the European Cup in 1982 after defeating Bayern Munich in the final?",
+    options: ["Liverpool", "Aston Villa", "Juventus", "Nottingham Forest"],
+    answer: 1,
+    explanation: "Aston Villa defeated Bayern Munich 1–0 in Rotterdam to win the 1982 European Cup."
+  },
+
+
+  {
+    id: "batch2-001",
+    category: "ICONIC FOOTBALL MATCHES",
+    difficulty: "Beginner",
+    question: "Which country defeated Brazil 2–1 in the famous 1950 World Cup match at the Maracanã?",
+    options: ["Argentina", "Uruguay", "Italy", "Germany"],
+    answer: 1,
+    explanation: "Uruguay defeated Brazil 2–1 in a match remembered as the Maracanazo, securing their second World Cup title."
+  },
+  {
+    id: "batch2-002",
+    category: "ICONIC FOOTBALL MATCHES",
+    difficulty: "Intermediate",
+    question: "Which club did Manchester United defeat in the dramatic 1999 Champions League final?",
+    options: ["Real Madrid", "Juventus", "Bayern Munich", "Barcelona"],
+    answer: 2,
+    explanation: "Manchester United came from behind to beat Bayern Munich 2–1, scoring twice in stoppage time."
+  },
+  {
+    id: "batch2-003",
+    category: "ICONIC FOOTBALL MATCHES",
+    difficulty: "Intermediate",
+    question: "Which team did Liverpool defeat on penalties after recovering from 3–0 down in the 2005 Champions League final?",
+    options: ["AC Milan", "Juventus", "Barcelona", "Chelsea"],
+    answer: 0,
+    explanation: "Liverpool recovered from a three-goal deficit against AC Milan and won the final on penalties in Istanbul."
+  },
+  {
+    id: "batch2-004",
+    category: "ICONIC FOOTBALL MATCHES",
+    difficulty: "Beginner",
+    question: "Which country did Germany defeat 7–1 in the 2014 World Cup semi-final?",
+    options: ["Argentina", "Brazil", "Spain", "France"],
+    answer: 1,
+    explanation: "Germany defeated host nation Brazil 7–1 in one of the most shocking World Cup semi-finals."
+  },
+  {
+    id: "batch2-005",
+    category: "ICONIC FOOTBALL MATCHES",
+    difficulty: "Intermediate",
+    question: "Which club defeated Arsenal in the 2006 UEFA Champions League final?",
+    options: ["Barcelona", "AC Milan", "Liverpool", "Manchester United"],
+    answer: 0,
+    explanation: "Barcelona came from behind to defeat Arsenal 2–1 in the 2006 final in Paris."
+  },
+  {
+    id: "batch2-006",
+    category: "ICONIC FOOTBALL MATCHES",
+    difficulty: "Expert",
+    question: "Who scored the winning goal for Uruguay against Brazil in the 1950 World Cup match known as the Maracanazo?",
+    options: ["Óscar Míguez", "Juan Alberto Schiaffino", "Alcides Ghiggia", "Obdulio Varela"],
+    answer: 2,
+    explanation: "Alcides Ghiggia scored Uruguay's decisive second goal to complete the famous comeback."
+  },
+  {
+    id: "batch2-007",
+    category: "ICONIC FOOTBALL MATCHES",
+    difficulty: "Intermediate",
+    question: "Which two teams contested the 1994 Champions League final, won 4–0 by AC Milan?",
+    options: ["AC Milan and Barcelona", "AC Milan and Ajax", "Barcelona and Manchester United", "Juventus and Real Madrid"],
+    answer: 0,
+    explanation: "AC Milan produced a dominant 4–0 victory over Barcelona in the 1994 final."
+  },
+  {
+    id: "batch2-008",
+    category: "ICONIC FOOTBALL MATCHES",
+    difficulty: "Expert",
+    question: "Who scored Germany's winning penalty in the 1990 FIFA World Cup final?",
+    options: ["Lothar Matthäus", "Andreas Brehme", "Jürgen Klinsmann", "Rudi Völler"],
+    answer: 1,
+    explanation: "Andreas Brehme converted the decisive penalty as West Germany defeated Argentina 1–0 in the 1990 final."
+  },
+  {
+    id: "batch2-009",
+    category: "WOMEN'S FOOTBALL",
+    difficulty: "Beginner",
+    question: "In which year was the first FIFA Women's World Cup held?",
+    options: ["1987", "1991", "1995", "1999"],
+    answer: 1,
+    explanation: "The inaugural FIFA Women's World Cup was held in China PR in 1991."
+  },
+  {
+    id: "batch2-010",
+    category: "WOMEN'S FOOTBALL",
+    difficulty: "Beginner",
+    question: "Which country won the inaugural FIFA Women's World Cup in 1991?",
+    options: ["Germany", "Norway", "USA", "China"],
+    answer: 2,
+    explanation: "The United States won the first Women's World Cup, defeating Norway 2–1 in the final."
+  },
+  {
+    id: "batch2-011",
+    category: "WOMEN'S FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which country won the 1995 FIFA Women's World Cup?",
+    options: ["Germany", "Norway", "USA", "Sweden"],
+    answer: 1,
+    explanation: "Norway won the 1995 tournament after defeating Germany 2–0 in the final."
+  },
+  {
+    id: "batch2-012",
+    category: "WOMEN'S FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which two countries contested the 1999 Women's World Cup final?",
+    options: ["USA and Germany", "Norway and Brazil", "USA and China", "Germany and China"],
+    answer: 2,
+    explanation: "The United States faced China PR in the 1999 final and won after a penalty shootout."
+  },
+  {
+    id: "batch2-013",
+    category: "WOMEN'S FOOTBALL",
+    difficulty: "Intermediate",
+    question: "Which country won its first FIFA Women's World Cup title in 2011?",
+    options: ["Japan", "France", "Sweden", "Brazil"],
+    answer: 0,
+    explanation: "Japan won its first Women's World Cup in 2011, defeating the United States on penalties."
+  },
+  {
+    id: "batch2-014",
+    category: "WOMEN'S FOOTBALL",
+    difficulty: "Beginner",
+    question: "Which country won the 2023 FIFA Women's World Cup?",
+    options: ["England", "Spain", "USA", "Germany"],
+    answer: 1,
+    explanation: "Spain won its first Women's World Cup title in 2023 after defeating England 1–0 in the final."
+  },
+  {
+    id: "batch2-015",
+    category: "WOMEN'S FOOTBALL",
+    difficulty: "Expert",
+    question: "Who is the all-time leading scorer in FIFA Women's World Cup history?",
+    options: ["Abby Wambach", "Megan Rapinoe", "Birgit Prinz", "Marta"],
+    answer: 3,
+    explanation: "Brazilian legend Marta holds the Women's World Cup scoring record with 17 goals."
+  },
+  {
+    id: "batch2-016",
+    category: "WOMEN'S FOOTBALL",
+    difficulty: "Expert",
+    question: "Who scored the winning goal for Spain in the 2023 Women's World Cup final?",
+    options: ["Alexia Putellas", "Aitana Bonmatí", "Olga Carmona", "Jennifer Hermoso"],
+    answer: 2,
+    explanation: "Olga Carmona scored the only goal as Spain defeated England 1–0 in the 2023 final."
+  },
+  {
+    id: "batch2-017",
+    category: "FOOTBALL AWARDS",
+    difficulty: "Beginner",
+    question: "Who won the first-ever Ballon d'Or in 1956?",
+    options: ["Alfredo Di Stéfano", "Stanley Matthews", "Ferenc Puskás", "Raymond Kopa"],
+    answer: 1,
+    explanation: "English footballer Stanley Matthews became the first Ballon d'Or winner in 1956."
+  },
+  {
+    id: "batch2-018",
+    category: "FOOTBALL AWARDS",
+    difficulty: "Intermediate",
+    question: "Which player won the 1994 Ballon d'Or?",
+    options: ["Romário", "Hristo Stoichkov", "Paolo Maldini", "Roberto Baggio"],
+    answer: 1,
+    explanation: "Hristo Stoichkov won the 1994 Ballon d'Or after starring for Barcelona and Bulgaria."
+  },
+  {
+    id: "batch2-019",
+    category: "FOOTBALL AWARDS",
+    difficulty: "Beginner",
+    question: "Who won the first Ballon d'Or Féminin in 2018?",
+    options: ["Megan Rapinoe", "Ada Hegerberg", "Marta", "Alexia Putellas"],
+    answer: 1,
+    explanation: "Norwegian striker Ada Hegerberg became the first recipient of the women's Ballon d'Or in 2018."
+  },
+  {
+    id: "batch2-020",
+    category: "FOOTBALL AWARDS",
+    difficulty: "Intermediate",
+    question: "Which player won the 2024 men's Ballon d'Or?",
+    options: ["Vinícius Júnior", "Jude Bellingham", "Rodri", "Kylian Mbappé"],
+    answer: 2,
+    explanation: "Manchester City and Spain midfielder Rodri won the 2024 Ballon d'Or."
+  },
+  {
+    id: "batch2-021",
+    category: "FOOTBALL AWARDS",
+    difficulty: "Intermediate",
+    question: "Which player won the 2025 men's Ballon d'Or?",
+    options: ["Ousmane Dembélé", "Lamine Yamal", "Mohamed Salah", "Kylian Mbappé"],
+    answer: 0,
+    explanation: "Ousmane Dembélé was named the 2025 men's Ballon d'Or winner."
+  },
+  {
+    id: "batch2-022",
+    category: "FOOTBALL AWARDS",
+    difficulty: "Expert",
+    question: "Which Argentine won the Golden Ball as the best player at the 1986 FIFA World Cup?",
+    options: ["Mario Kempes", "Gabriel Batistuta", "Diego Maradona", "Jorge Valdano"],
+    answer: 2,
+    explanation: "Diego Maradona received the Golden Ball after leading Argentina to the 1986 World Cup title."
+  },
+  {
+    id: "batch2-023",
+    category: "FOOTBALL AWARDS",
+    difficulty: "Expert",
+    question: "Which player won the men's Ballon d'Or in 1995, becoming the first African winner?",
+    options: ["Samuel Eto'o", "Didier Drogba", "George Weah", "Abedi Pele"],
+    answer: 2,
+    explanation: "Liberian forward George Weah won the 1995 Ballon d'Or, becoming the first African player to receive the award."
+  },
+  {
+    id: "batch2-024",
+    category: "LEGENDARY PLAYERS",
+    difficulty: "Beginner",
+    question: "Which goalkeeper started for Brazil in the 1958 FIFA World Cup final?",
+    options: ["Dida", "Cláudio Taffarel", "Gilmar", "Rogério Ceni"],
+    answer: 2,
+    explanation: "Gilmar was Brazil's goalkeeper during the 1958 World Cup triumph in Sweden."
+  },
+  {
+    id: "batch2-025",
+    category: "LEGENDARY PLAYERS",
+    difficulty: "Intermediate",
+    question: "Which German striker held the men's FIFA World Cup scoring record with 16 goals before the 2026 tournament?",
+    options: ["Gerd Müller", "Jürgen Klinsmann", "Miroslav Klose", "Thomas Müller"],
+    answer: 2,
+    explanation: "Miroslav Klose scored 16 goals across four World Cups, making him the men's tournament's all-time leading scorer."
+  },
+  {
+    id: "batch2-026",
+    category: "LEGENDARY PLAYERS",
+    difficulty: "Intermediate",
+    question: "Which player is UEFA's all-time leading scorer in the Champions League proper, excluding qualifying rounds?",
+    options: ["Lionel Messi", "Cristiano Ronaldo", "Robert Lewandowski", "Karim Benzema"],
+    answer: 1,
+    explanation: "Cristiano Ronaldo leads the Champions League scoring chart with 140 goals, according to UEFA's November 2026 figures."
+  },
+  {
+    id: "batch2-027",
+    category: "LEGENDARY PLAYERS",
+    difficulty: "Expert",
+    question: "Which player was the first to score 100 goals in the UEFA Champions League?",
+    options: ["Lionel Messi", "Raúl", "Cristiano Ronaldo", "Robert Lewandowski"],
+    answer: 2,
+    explanation: "Cristiano Ronaldo became the first player to reach 100 Champions League goals in April 2017."
+  },
+  {
+    id: "batch2-028",
+    category: "LEGENDARY PLAYERS",
+    difficulty: "Intermediate",
+    question: "Which legendary goalkeeper was nicknamed the 'Black Spider'?",
+    options: ["Dino Zoff", "Lev Yashin", "Gordon Banks", "Peter Schmeichel"],
+    answer: 1,
+    explanation: "Soviet goalkeeper Lev Yashin was famously nicknamed the 'Black Spider' because of his remarkable goalkeeping ability."
+  },
+  {
+    id: "batch2-029",
+    category: "LEGENDARY PLAYERS",
+    difficulty: "Expert",
+    question: "Which player is the only one to have scored in three different UEFA Champions League finals?",
+    options: ["Lionel Messi", "Karim Benzema", "Cristiano Ronaldo", "Raúl"],
+    answer: 2,
+    explanation: "Cristiano Ronaldo is the only player to have scored in three different Champions League finals, according to UEFA."
+  },
+  {
+    id: "batch2-030",
+    category: "LEGENDARY PLAYERS",
+    difficulty: "Intermediate",
+    question: "Which player scored a hat-trick for the United States against Germany in the 1991 FIFA Women's World Cup semi-final?",
+    options: ["Mia Hamm", "Michelle Akers", "Carin Jennings", "Kristine Lilly"],
+    answer: 2,
+    explanation: "Carin Jennings scored three times in the United States' 5–2 semi-final win over Germany in 1991."
+  },
+  {
+    id: "batch3-001",
+    category: "FOOTBALL RULES",
+    difficulty: "Beginner",
+    question: "How many players can one team have on the pitch at the start of a standard football match?",
+    options: ["9", "10", "11", "12"],
+    answer: 2,
+    explanation: "A standard football team starts with 11 players, including one goalkeeper."
+  },
+  {
+    id: "batch3-002",
+    category: "FOOTBALL RULES",
+    difficulty: "Intermediate",
+    question: "A player is standing in an offside position but does not interfere with play. What should the referee do?",
+    options: ["Award an indirect free kick", "Award a direct free kick", "Allow play to continue", "Show a yellow card"],
+    answer: 2,
+    explanation: "Being in an offside position alone is not an offence. The player must become involved in active play in a way defined by Law 11."
+  },
+  {
+    id: "batch3-003",
+    category: "FOOTBALL RULES",
+    difficulty: "Intermediate",
+    question: "A player cannot be penalised for offside when receiving the ball directly from which restart?",
+    options: ["A free kick", "A throw-in", "A kick-off", "A dropped ball"],
+    answer: 1,
+    explanation: "There is no offside offence when a player receives the ball directly from a throw-in, goal kick or corner kick."
+  },
+  {
+    id: "batch3-004",
+    category: "FOOTBALL RULES",
+    difficulty: "Beginner",
+    question: "What is the normal duration of each half in a senior football match, excluding added time?",
+    options: ["40 minutes", "45 minutes", "50 minutes", "60 minutes"],
+    answer: 1,
+    explanation: "A standard senior football match consists of two 45-minute halves."
+  },
+  {
+    id: "batch3-005",
+    category: "FOOTBALL RULES",
+    difficulty: "Intermediate",
+    question: "What is awarded when a defending player commits a direct-free-kick offence inside their own penalty area?",
+    options: ["An indirect free kick", "A corner kick", "A penalty kick", "A dropped ball"],
+    answer: 2,
+    explanation: "A direct-free-kick offence by a defending player inside their own penalty area results in a penalty kick."
+  },
+  {
+    id: "batch3-006",
+    category: "FOOTBALL RULES",
+    difficulty: "Expert",
+    question: "Which part of a player's body is not considered when determining an offside position?",
+    options: ["Head", "Feet", "Body", "Hands and arms"],
+    answer: 3,
+    explanation: "The hands and arms of all players, including goalkeepers, are not considered when judging offside position."
+  },
+  {
+    id: "batch3-007",
+    category: "FOOTBALL RULES",
+    difficulty: "Expert",
+    question: "What type of free kick is awarded for an offside offence?",
+    options: ["Direct free kick", "Indirect free kick", "Penalty kick", "Dropped ball"],
+    answer: 1,
+    explanation: "An offside offence is punished with an indirect free kick for the defending team."
+  },
+  {
+    id: "batch3-008",
+    category: "FOOTBALL TACTICS",
+    difficulty: "Beginner",
+    question: "In a 4-4-2 formation, how many defenders are normally used?",
+    options: ["3", "4", "5", "6"],
+    answer: 1,
+    explanation: "The first number in 4-4-2 represents four defenders, followed by four midfielders and two forwards."
+  },
+  {
+    id: "batch3-009",
+    category: "FOOTBALL TACTICS",
+    difficulty: "Intermediate",
+    question: "What is the main objective of a high press?",
+    options: ["Keep all players near their own goal", "Win the ball back high up the pitch", "Slow down the match", "Avoid attacking through the middle"],
+    answer: 1,
+    explanation: "A high press attempts to pressure the opposition near their own goal and regain possession in dangerous areas."
+  },
+  {
+    id: "batch3-010",
+    category: "FOOTBALL TACTICS",
+    difficulty: "Beginner",
+    question: "What does a low defensive block usually involve?",
+    options: ["Pressing the goalkeeper high up the pitch", "Defending deep with players close together", "Keeping all defenders near the halfway line", "Attacking with many players"],
+    answer: 1,
+    explanation: "A low block is a compact defensive approach in which a team protects space closer to its own goal."
+  },
+  {
+    id: "batch3-011",
+    category: "FOOTBALL TACTICS",
+    difficulty: "Intermediate",
+    question: "In football tactics, what is an overload?",
+    options: ["Creating a numerical advantage in a particular area", "Moving every player into the penalty area", "Allowing the opposition to keep possession", "Playing without wide players"],
+    answer: 0,
+    explanation: "An overload occurs when a team places more players in a zone than the opposition has available there, creating a potential advantage."
+  },
+  {
+    id: "batch3-012",
+    category: "FOOTBALL TACTICS",
+    difficulty: "Intermediate",
+    question: "What does a false nine usually do?",
+    options: ["Stay permanently inside the penalty area", "Drop deeper from the forward position to create space and link play", "Play as a centre-back", "Remain close to the touchline"],
+    answer: 1,
+    explanation: "A false nine drops away from the centre-back line, helping create space, link midfield and confuse defenders."
+  },
+  {
+    id: "batch3-013",
+    category: "FOOTBALL TACTICS",
+    difficulty: "Expert",
+    question: "Which formation is commonly associated with three centre-backs and two wing-backs?",
+    options: ["4-3-3", "4-4-2", "3-5-2", "4-2-3-1"],
+    answer: 2,
+    explanation: "The 3-5-2 formation commonly uses three central defenders, five midfielders including two wing-backs, and two forwards."
+  },
+  {
+    id: "batch3-014",
+    category: "FOOTBALL TACTICS",
+    difficulty: "Expert",
+    question: "What is the main idea behind positional play?",
+    options: ["Players remain in fixed positions for the entire match", "Players occupy useful spaces to create passing options and advantages", "The team attacks only through crosses", "The defenders avoid passing forward"],
+    answer: 1,
+    explanation: "Positional play focuses on occupying spaces in a structured way to create passing lanes, numerical advantages and opportunities to progress the ball."
+  },
+  {
+    id: "batch3-015",
+    category: "FOOTBALL TACTICS",
+    difficulty: "Intermediate",
+    question: "What is the main purpose of a sweeper-keeper?",
+    options: ["Take every penalty", "Act as an extra defender by covering space behind the defensive line", "Stay permanently on the goal line", "Play only long passes"],
+    answer: 1,
+    explanation: "A sweeper-keeper comes off the goal line to cover space behind the defence and help build attacks."
+  },
+  {
+    id: "batch3-016",
+    category: "FOOTBALL MANAGERS",
+    difficulty: "Beginner",
+    question: "Which manager led Manchester United to the famous Premier League, FA Cup and Champions League treble in 1999?",
+    options: ["José Mourinho", "Arsène Wenger", "Sir Alex Ferguson", "Carlo Ancelotti"],
+    answer: 2,
+    explanation: "Sir Alex Ferguson guided Manchester United to the historic treble in the 1998/99 season."
+  },
+  {
+    id: "batch3-017",
+    category: "FOOTBALL MANAGERS",
+    difficulty: "Intermediate",
+    question: "Which manager led AC Milan to the 2007 UEFA Champions League title?",
+    options: ["Fabio Capello", "Carlo Ancelotti", "Arrigo Sacchi", "Massimiliano Allegri"],
+    answer: 1,
+    explanation: "Carlo Ancelotti guided AC Milan to victory over Liverpool in the 2007 Champions League final."
+  },
+  {
+    id: "batch3-018",
+    category: "FOOTBALL MANAGERS",
+    difficulty: "Intermediate",
+    question: "Which manager led Spain to victory at UEFA Euro 2008?",
+    options: ["Vicente del Bosque", "Luis Aragonés", "Luis Enrique", "Javier Clemente"],
+    answer: 1,
+    explanation: "Luis Aragonés coached Spain to the Euro 2008 title, ending the country's long wait for a major international trophy."
+  },
+  {
+    id: "batch3-019",
+    category: "FOOTBALL MANAGERS",
+    difficulty: "Beginner",
+    question: "Which manager led Arsenal's famous unbeaten Premier League season in 2003/04?",
+    options: ["José Mourinho", "Arsène Wenger", "David O'Leary", "Sir Alex Ferguson"],
+    answer: 1,
+    explanation: "Arsène Wenger managed Arsenal's 'Invincibles', who completed the 2003/04 Premier League season without a defeat."
+  },
+  {
+    id: "batch3-020",
+    category: "FOOTBALL MANAGERS",
+    difficulty: "Expert",
+    question: "Which manager won three consecutive Champions League titles with Real Madrid from 2016 to 2018?",
+    options: ["Carlo Ancelotti", "Zinédine Zidane", "Vicente del Bosque", "José Mourinho"],
+    answer: 1,
+    explanation: "Zinédine Zidane led Real Madrid to three consecutive Champions League titles in 2016, 2017 and 2018."
+  },
+  {
+    id: "batch3-021",
+    category: "FOOTBALL MANAGERS",
+    difficulty: "Expert",
+    question: "Which manager became the first to win the European Cup three times with Liverpool?",
+    options: ["Bill Shankly", "Joe Fagan", "Bob Paisley", "Kenny Dalglish"],
+    answer: 2,
+    explanation: "Bob Paisley won the European Cup with Liverpool in 1977, 1978 and 1981."
+  },
+  {
+    id: "batch3-022",
+    category: "FOOTBALL MANAGERS",
+    difficulty: "Intermediate",
+    question: "Which manager led Italy to victory at the 2006 FIFA World Cup?",
+    options: ["Marcello Lippi", "Fabio Capello", "Carlo Ancelotti", "Roberto Mancini"],
+    answer: 0,
+    explanation: "Marcello Lippi was the head coach of Italy when they won the 2006 World Cup."
+  },
+  {
+    id: "batch3-023",
+    category: "FOOTBALL MANAGERS",
+    difficulty: "Expert",
+    question: "According to UEFA's European Cup and Champions League records, which manager has won the competition the most times?",
+    options: ["Pep Guardiola", "Bob Paisley", "Carlo Ancelotti", "Zinédine Zidane"],
+    answer: 2,
+    explanation: "Carlo Ancelotti holds the coaching record with five European Cup/Champions League titles."
+  },
+  {
+    id: "batch3-024",
+    category: "FOOTBALL HISTORY",
+    difficulty: "Beginner",
+    question: "Which two countries contested the first FIFA World Cup final in 1930?",
+    options: ["Brazil and Italy", "Uruguay and Argentina", "Argentina and Germany", "Uruguay and Brazil"],
+    answer: 1,
+    explanation: "Hosts Uruguay defeated Argentina 4–2 in the inaugural World Cup final in 1930."
+  },
+  {
+    id: "batch3-025",
+    category: "FOOTBALL HISTORY",
+    difficulty: "Intermediate",
+    question: "Which two continents have produced every FIFA Men's World Cup champion through the 2022 tournament?",
+    options: ["Asia and Africa", "Europe and South America", "North America and Europe", "Africa and South America"],
+    answer: 1,
+    explanation: "Every men's World Cup champion through the 2022 tournament has come from Europe or South America."
+  },
+  {
+    id: "batch3-026",
+    category: "FOOTBALL HISTORY",
+    difficulty: "Beginner",
+    question: "Which club became the first Premier League team to reach 100 points in a season?",
+    options: ["Liverpool", "Chelsea", "Manchester City", "Arsenal"],
+    answer: 2,
+    explanation: "Manchester City reached 100 points in the 2017/18 Premier League season."
+  },
+  {
+    id: "batch3-027",
+    category: "FOOTBALL HISTORY",
+    difficulty: "Intermediate",
+    question: "Which club holds the record for the most Premier League titles?",
+    options: ["Liverpool", "Arsenal", "Manchester City", "Manchester United"],
+    answer: 3,
+    explanation: "Manchester United hold the record with 13 Premier League titles."
+  },
+  {
+    id: "batch3-028",
+    category: "FOOTBALL HISTORY",
+    difficulty: "Expert",
+    question: "Which club won the 1987 European Cup final by defeating Bayern Munich 2–1?",
+    options: ["Porto", "Benfica", "Ajax", "PSV Eindhoven"],
+    answer: 0,
+    explanation: "Porto came from behind to defeat Bayern Munich 2–1 in the 1987 European Cup final."
+  },
+  {
+    id: "batch3-029",
+    category: "FOOTBALL HISTORY",
+    difficulty: "Intermediate",
+    question: "Which Leicester City striker won the Premier League Golden Boot in the 2015/16 season?",
+    options: ["Jamie Vardy", "Riyad Mahrez", "Shinji Okazaki", "Leonardo Ulloa"],
+    answer: 0,
+    explanation: "Jamie Vardy scored 24 league goals and shared the 2015/16 Premier League Golden Boot with Harry Kane and Sergio Agüero."
+  },
+  {
+    id: "batch3-030",
+    category: "FOOTBALL HISTORY",
+    difficulty: "Expert",
+    question: "Which club did Nottingham Forest defeat in the 1979 European Cup final?",
+    options: ["Hamburg", "Malmö FF", "Bayern Munich", "Ajax"],
+    answer: 1,
+    explanation: "Nottingham Forest defeated Malmö FF 1–0 in the 1979 European Cup final, with Trevor Francis scoring the only goal."
+  }
 
 
 
