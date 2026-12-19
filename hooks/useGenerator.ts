@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { generatePredictions } from "@/lib/generatorLogic";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -22,6 +22,14 @@ export function useGenerator() {
   const [matches, setMatches] = useState<any[]>([]);
   const [availableLeagues, setAvailableLeagues] = useState<any[]>([]);
   const [profile, setProfile] = useState<any>(null);
+  // Remembers fixtures already displayed in the current slip.
+const shownFixtureKeys = useRef<Set<string>>(new Set());
+
+const getFixtureKey = (match: any) =>
+  [match.home, match.away]
+    .map((team: string) => String(team).trim().toLowerCase())
+    .sort()
+    .join("|");
 
   const isPremium = profile?.is_premium === true;
 
@@ -140,7 +148,11 @@ export function useGenerator() {
      ⚡ GENERATE
   ========================== */
   
-const generate = async (lockedPicks: any[] = []) => {
+
+const generate = async (
+  lockedPicks: any[] = [],
+  newSlip = false
+) => {
   if (!matches.length) {
     setResults([]);
     setTotalOdds("0.00");
@@ -150,17 +162,20 @@ const generate = async (lockedPicks: any[] = []) => {
   setLoading(true);
 
   try {
+    if (newSlip) {
+      shownFixtureKeys.current.clear();
+    }
+
     let filteredMatches = [...matches];
 
-    // Get today's date using the user's local date.
     const now = new Date();
+
     const todayKey = [
       now.getFullYear(),
       String(now.getMonth() + 1).padStart(2, "0"),
       String(now.getDate()).padStart(2, "0"),
     ].join("-");
 
-    // Use selected dates, or today's date if none was selected.
     const datesToUse = filters.dates.length
       ? filters.dates
       : [todayKey];
@@ -169,28 +184,72 @@ const generate = async (lockedPicks: any[] = []) => {
       datesToUse.includes(m.date)
     );
 
-    // Apply league filter.
     if (filters.leagues.length) {
       filteredMatches = filteredMatches.filter((m) =>
         filters.leagues.includes(m.league)
       );
     }
 
-    const data = generatePredictions(filters, filteredMatches);
+    const lockedKeys = new Set(
+      lockedPicks.map(getFixtureKey)
+    );
+
+    const eligibleMatches = filteredMatches.filter(
+      (m) => !lockedKeys.has(getFixtureKey(m))
+    );
+
+    const neededCount = Math.max(
+      0,
+      filters.count - lockedPicks.length
+    );
+
+    const freshMatches = eligibleMatches.filter(
+      (m) => !shownFixtureKeys.current.has(getFixtureKey(m))
+    );
+
+    let newPicks: any[] = [];
+
+    if (neededCount > 0) {
+      const freshData = generatePredictions(
+        { ...filters, count: neededCount },
+        freshMatches
+      );
+
+      newPicks = freshData.picks;
+
+      if (newPicks.length < neededCount) {
+        const selectedKeys = new Set(
+          newPicks.map(getFixtureKey)
+        );
+
+        const remainingCount = neededCount - newPicks.length;
+
+        const fallbackMatches = eligibleMatches.filter(
+          (m) => !selectedKeys.has(getFixtureKey(m))
+        );
+
+        const fallbackData = generatePredictions(
+          { ...filters, count: remainingCount },
+          fallbackMatches
+        );
+
+        newPicks = [
+          ...newPicks,
+          ...fallbackData.picks,
+        ];
+      }
+    }
 
     await new Promise((res) => setTimeout(res, 1200));
 
-    const filtered = data.picks.filter(
-      (r: any) =>
-        !lockedPicks.some(
-          (p) => p.home === r.home && p.away === r.away
-        )
-    );
+    const combined = [
+      ...lockedPicks,
+      ...newPicks,
+    ].slice(0, filters.count);
 
-    const combined = [...lockedPicks, ...filtered].slice(
-      0,
-      filters.count
-    );
+    combined.forEach((pick) => {
+      shownFixtureKeys.current.add(getFixtureKey(pick));
+    });
 
     setResults(combined);
 
@@ -199,7 +258,10 @@ const generate = async (lockedPicks: any[] = []) => {
       1
     );
 
-    setTotalOdds(combined.length ? odds.toFixed(2) : "0.00");
+    setTotalOdds(
+      combined.length ? odds.toFixed(2) : "0.00"
+    );
+
   } catch (err) {
     console.error("Generator error:", err);
     setResults([]);
@@ -208,6 +270,7 @@ const generate = async (lockedPicks: any[] = []) => {
     setLoading(false);
   }
 };
+
 
 
   return {

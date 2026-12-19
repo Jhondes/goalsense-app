@@ -218,7 +218,7 @@ className="w-full cursor-pointer accent-green-500 hover:accent-green-400 transit
       return;
     }
 
-    generate(lockedPicks);
+    generate(lockedPicks, true);
   }}
   className="
     group
