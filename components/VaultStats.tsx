@@ -9,12 +9,12 @@ import {
   Database,
   Globe2,
   Layers3,
-  RadioTower,
-  Target,
+  CalendarClock,
 } from "lucide-react";
 
 type VaultStatsResponse = {
   totalMatches: number;
+  upcomingMatches: number;
   leagues: number;
   markets: number;
   lastUpdated: string | null;
@@ -23,6 +23,7 @@ type VaultStatsResponse = {
 export default function VaultStats() {
   const [stats, setStats] = useState<VaultStatsResponse>({
     totalMatches: 0,
+    upcomingMatches: 0,
     leagues: 0,
     markets: 0,
     lastUpdated: null,
@@ -133,11 +134,8 @@ export default function VaultStats() {
 
           <div className="flex min-w-0 items-center gap-3">
 
-            {/* Animated Vault Icon */}
             <div className="vault-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/[0.10] text-emerald-400">
-
               <Database size={23} strokeWidth={1.9} />
-
               <span className="vault-icon-shine" />
             </div>
 
@@ -161,9 +159,7 @@ export default function VaultStats() {
                 : "border-amber-500/20 bg-amber-500/[0.08]"
             }`}
           >
-
             <span className="relative flex h-2 w-2">
-
               {isConnected && (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
               )}
@@ -175,7 +171,6 @@ export default function VaultStats() {
                     : "bg-amber-400"
                 }`}
               />
-
             </span>
 
             <span
@@ -191,7 +186,6 @@ export default function VaultStats() {
                   ? "ACTIVE"
                   : "OFFLINE"}
             </span>
-
           </div>
 
         </div>
@@ -201,14 +195,12 @@ export default function VaultStats() {
 
           {/* Total Matches */}
           <div className="vault-stat-main col-span-2 flex items-center justify-between rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-4 transition-all duration-300 sm:col-span-1 sm:flex-col sm:items-start sm:justify-center">
-
             <div>
               <p className="text-[10px] font-bold tracking-widest text-gray-400">
                 TOTAL MATCHES
               </p>
 
               <div className="mt-1 flex items-center gap-2">
-
                 <span className="text-3xl font-black tracking-tight text-white sm:text-3xl">
                   {loading
                     ? "..."
@@ -220,7 +212,6 @@ export default function VaultStats() {
                     +{newMatches} NEW
                   </span>
                 )}
-
               </div>
             </div>
 
@@ -229,12 +220,27 @@ export default function VaultStats() {
               strokeWidth={1.8}
               className="text-emerald-400/70 sm:mt-3"
             />
+          </div>
 
+          {/* Upcoming Matches */}
+          <div className="vault-stat rounded-xl border border-emerald-500/20 bg-emerald-500/[0.04] p-3 transition-all duration-300 sm:p-4">
+            <CalendarClock
+              size={19}
+              strokeWidth={1.9}
+              className="text-emerald-400"
+            />
+
+            <p className="mt-3 text-xl font-extrabold text-white sm:text-2xl">
+              {loading ? "..." : stats.upcomingMatches.toLocaleString()}
+            </p>
+
+            <p className="mt-1 text-[10px] text-gray-500">
+              Upcoming
+            </p>
           </div>
 
           {/* Leagues */}
           <div className="vault-stat rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-all duration-300 sm:p-4">
-
             <Globe2
               size={19}
               strokeWidth={1.9}
@@ -248,27 +254,9 @@ export default function VaultStats() {
             <p className="mt-1 text-[10px] text-gray-500">
               Leagues
             </p>
-
           </div>
 
-          {/* Markets */}
-          <div className="vault-stat rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-all duration-300 sm:p-4">
-
-            <Target
-              size={19}
-              strokeWidth={1.9}
-              className="text-emerald-400"
-            />
-
-            <p className="mt-3 text-xl font-extrabold text-white sm:text-2xl">
-              {loading ? "..." : stats.markets.toLocaleString()}
-            </p>
-
-            <p className="mt-1 text-[10px] text-gray-500">
-              Markets
-            </p>
-
-          </div>
+          
 
         </div>
 
@@ -276,7 +264,6 @@ export default function VaultStats() {
         <div className="mt-4 flex flex-col gap-3 border-t border-white/[0.07] pt-4 sm:flex-row sm:items-center sm:justify-between">
 
           <div className="flex min-w-0 items-center gap-2">
-
             {showNewBadge ? (
               <Activity
                 size={15}
@@ -284,46 +271,39 @@ export default function VaultStats() {
               />
             ) : (
               <div className="signal-icon shrink-0 text-emerald-400">
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M8.5 8.5a5 5 0 0 0 0 7" />
-    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-    <path d="M5.5 5.5a9 9 0 0 0 0 13" />
-    <path d="M18.5 5.5a9 9 0 0 1 0 13" />
-    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-  </svg>
-</div>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M8.5 8.5a5 5 0 0 0 0 7" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                  <path d="M5.5 5.5a9 9 0 0 0 0 13" />
+                  <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                </svg>
+              </div>
             )}
 
             <p className="text-xs text-gray-400">
               {vaultStatus}
             </p>
-
           </div>
 
           <div className="flex shrink-0 items-center gap-2 text-[10px] text-gray-500">
-
             <Clock3 size={13} />
-
-            <span>
-              Updated: {lastUpdated}
-            </span>
-
+            <span>Updated: {lastUpdated}</span>
           </div>
 
         </div>
 
         {/* Auto Refresh */}
         <div className="mt-3 flex items-center justify-between gap-2 text-[10px] text-gray-600">
-
           <span>
             Vault data automatically refreshes every 60 seconds
           </span>
@@ -332,7 +312,6 @@ export default function VaultStats() {
             <ArrowUpRight size={12} />
             GoalSense
           </span>
-
         </div>
 
       </div>

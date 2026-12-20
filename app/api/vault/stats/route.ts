@@ -29,6 +29,7 @@ export async function GET() {
       league: string | null;
       market: string | null;
       created_at: string | null;
+      kickoff_at: string | null;
     }[] = [];
 
     const pageSize = 1000;
@@ -37,7 +38,7 @@ export async function GET() {
     while (true) {
       const { data, error } = await supabase
         .from("matches")
-        .select("league, market, created_at")
+        .select("league, market, created_at, kickoff_at")
         .gte("match_date", today)
         .order("match_date", { ascending: true })
         .range(from, from + pageSize - 1);
@@ -66,6 +67,17 @@ export async function GET() {
         .filter(Boolean)
     ).size;
 
+    // Count fixtures with a valid future kickoff time.
+    const now = Date.now();
+
+    const upcomingMatches = matches.filter((m) => {
+      if (!m.kickoff_at) return false;
+
+      const kickoffTime = new Date(m.kickoff_at).getTime();
+
+      return Number.isFinite(kickoffTime) && kickoffTime > now;
+    }).length;
+
     // Latest upload timestamp among today's and future fixtures.
     const lastUpdated =
       matches.length > 0
@@ -80,6 +92,7 @@ export async function GET() {
 
     return NextResponse.json({
       totalMatches: matches.length,
+      upcomingMatches,
       leagues,
       markets,
       lastUpdated,
@@ -90,6 +103,7 @@ export async function GET() {
     return NextResponse.json(
       {
         totalMatches: 0,
+        upcomingMatches: 0,
         leagues: 0,
         markets: 0,
         lastUpdated: null,
