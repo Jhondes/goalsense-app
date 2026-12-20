@@ -104,9 +104,10 @@ const getFixtureKey = (match: any) =>
   market: m.market,
   odds: Number(m.odds),
   date: m.match_date
-    ? String(m.match_date).split("T")[0]
-    : "",
-  modelPercentage: m.model_percentage,
+  ? String(m.match_date).split("T")[0]
+  : "",
+kickoffAt: m.kickoff_at,
+modelPercentage: m.model_percentage,
 }));
 
       setMatches(formatted);
@@ -189,6 +190,17 @@ const generate = async (
         filters.leagues.includes(m.league)
       );
     }
+
+    // Exclude matches without a valid future kickoff time
+const currentTime = Date.now();
+
+filteredMatches = filteredMatches.filter((m) => {
+  if (!m.kickoffAt) return false;
+
+  const kickoffTime = new Date(m.kickoffAt).getTime();
+
+  return Number.isFinite(kickoffTime) && kickoffTime > currentTime;
+});
 
     const lockedKeys = new Set(
       lockedPicks.map(getFixtureKey)

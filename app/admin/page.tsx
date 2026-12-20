@@ -13,6 +13,7 @@ type Match = {
   market: string;
   odds: string;
   date: string;
+  kickoffAt: string | null;
   modelPercentage?: number | null;
   homeScore: number | null;
   awayScore: number | null;
@@ -42,6 +43,7 @@ export default function AdminPage() {
   market: "",
   odds: "",
   date: "",
+  kickoffAt: "",
   modelPercentage: "",
 });
 
@@ -120,8 +122,25 @@ const [showAllPremiumPerformance, setShowAllPremiumPerformance] =
   useState(false);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const { name, value } = e.target;
+
+  if (name === "date") {
+    setForm((prev) => ({
+      ...prev,
+      date: value,
+      kickoffAt: value
+        ? `${value}T${prev.kickoffAt?.split("T")[1] || "00:00"}`
+        : "",
+    }));
+
+    return;
   }
+
+  setForm((prev) => ({
+    ...prev,
+    [name]: value,
+  }));
+}
 
   useEffect(() => {
   fetchMatches();
@@ -303,6 +322,7 @@ async function fetchMatches() {
       market,
       odds,
       match_date,
+      kickoff_at,
       model_percentage,
       home_score,
       away_score
@@ -333,6 +353,7 @@ async function fetchMatches() {
       date: m.match_date
         ? String(m.match_date).split("T")[0]
         : "",
+      kickoffAt: m.kickoff_at,
       modelPercentage: m.model_percentage,
       homeScore: m.home_score,
       awayScore: m.away_score,
@@ -365,6 +386,9 @@ async function fetchMatches() {
       market: form.market,
       odds: Number(form.odds),
       match_date: form.date,
+      kickoff_at: form.kickoffAt
+  ? new Date(form.kickoffAt).toISOString()
+  : null,
       model_percentage:
         form.modelPercentage === ""
           ? null
@@ -447,6 +471,9 @@ async function handleUpdate(id: string) {
       market: editForm.market,
       odds: Number(editForm.odds),
       match_date: editForm.date,
+      kickoff_at: editForm.kickoffAt
+  ? new Date(editForm.kickoffAt).toISOString()
+  : null,
       model_percentage:
         editForm.modelPercentage === "" ||
         editForm.modelPercentage === null ||
@@ -1192,11 +1219,18 @@ if (!authorized) {
   "odds",
   "modelPercentage",
   "date",
+  "kickoffAt",
 ].map((field) => (
           <input
             key={field}
             name={field}
-            type={field === "date" ? "date" : "text"}
+            type={
+  field === "date"
+    ? "date"
+    : field === "kickoffAt"
+    ? "datetime-local"
+    : "text"
+}
             placeholder={field.charAt(0).toUpperCase() + field.slice(1)}
             value={(form as any)[field]}
             onChange={handleChange}
@@ -2176,6 +2210,7 @@ if (!authorized) {
   "Odds",
   "Model %",
   "Date",
+  "Kickoff",
   "Home Score",
   "Away Score",
   "Actions",
@@ -2304,6 +2339,34 @@ if (!authorized) {
           m.date
         )}
       </td>
+
+      {/* KICKOFF */}
+<td style={{ padding: "8px" }}>
+  {editingId === m.id ? (
+    <input
+      type="datetime-local"
+      value={
+  editForm.kickoffAt
+    ? (() => {
+        const date = new Date(editForm.kickoffAt);
+        const offset = date.getTimezoneOffset();
+        return new Date(date.getTime() - offset * 60000)
+          .toISOString()
+          .slice(0, 16);
+      })()
+    : ""
+}
+      onChange={(e) =>
+        setEditForm({ ...editForm, kickoffAt: e.target.value })
+      }
+      style={inputStyle}
+    />
+  ) : (
+    m.kickoffAt
+      ? new Date(m.kickoffAt).toLocaleString()
+      : "Not set"
+  )}
+</td>
 
       {/* HOME SCORE */}
       <td style={{ padding: "8px", minWidth: "90px" }}>
