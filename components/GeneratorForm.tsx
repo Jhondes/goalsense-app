@@ -50,6 +50,7 @@ const risk = getRiskLevel(filters.count);
 /* NEW STATES */
 const [showAdvanced, setShowAdvanced] = useState(false);
 const [showPremiumModal, setShowPremiumModal] = useState(false);
+const [showNoMatchesModal, setShowNoMatchesModal] = useState(false);
 const resultsRef = useRef<HTMLDivElement | null>(null);
 const generatorRef = useRef<HTMLDivElement>(null);
 const [justGenerated, setJustGenerated] = useState(false);
@@ -218,7 +219,11 @@ className="w-full cursor-pointer accent-green-500 hover:accent-green-400 transit
       return;
     }
 
-    generate(lockedPicks, true);
+    generate(lockedPicks, true).then((status) => {
+  if (status === "no-upcoming-matches") {
+    setShowNoMatchesModal(true);
+  }
+});
   }}
   className="
     group
@@ -464,7 +469,11 @@ Generate a slip targeting a specific total odds
       return;
     }
 
-    generate(lockedPicks);
+    generate(lockedPicks).then((status) => {
+  if (status === "no-upcoming-matches") {
+    setShowNoMatchesModal(true);
+  }
+});
   }}
   className="
     group
@@ -595,7 +604,54 @@ Close
 
 )}
 
+{showNoMatchesModal && (
+  <div
+    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4"
+    onClick={() => setShowNoMatchesModal(false)}
+  >
+    <div
+      className="w-full max-w-sm rounded-xl border border-emerald-500/20 bg-gray-950 p-5 shadow-[0_0_35px_rgba(16,185,129,0.12)] animate-[fadeIn_.2s_ease]"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="flex items-center justify-between mb-4">
+        <span className="text-xs font-bold tracking-widest text-emerald-400">
+          GOALSENSE
+        </span>
 
+        <button
+          onClick={() => setShowNoMatchesModal(false)}
+          className="text-gray-500 hover:text-white transition"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
+          <span className="text-xl">📅</span>
+        </div>
+
+        <div>
+          <h3 className="text-base font-semibold text-white">
+            No Upcoming Matches
+          </h3>
+
+          <p className="mt-1 text-xs leading-relaxed text-gray-400">
+            No eligible fixtures are available right now. Please check back later.
+          </p>
+        </div>
+      </div>
+
+      <button
+        onClick={() => setShowNoMatchesModal(false)}
+        className="mt-5 w-full rounded-lg bg-emerald-500 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-400"
+      >
+        Got it
+      </button>
+    </div>
+  </div>
+)}
 
 <FloatingSlip
   results={results}

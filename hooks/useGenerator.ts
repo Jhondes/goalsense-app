@@ -155,10 +155,10 @@ const generate = async (
   newSlip = false
 ) => {
   if (!matches.length) {
-    setResults([]);
-    setTotalOdds("0.00");
-    return;
-  }
+  setResults([]);
+  setTotalOdds("0.00");
+  return "no-upcoming-matches";
+}
 
   setLoading(true);
 
@@ -201,6 +201,12 @@ filteredMatches = filteredMatches.filter((m) => {
 
   return Number.isFinite(kickoffTime) && kickoffTime > currentTime;
 });
+
+if (filteredMatches.length === 0) {
+  setResults([]);
+  setTotalOdds("0.00");
+  return "no-upcoming-matches";
+}
 
     const lockedKeys = new Set(
       lockedPicks.map(getFixtureKey)
@@ -271,16 +277,19 @@ filteredMatches = filteredMatches.filter((m) => {
     );
 
     setTotalOdds(
-      combined.length ? odds.toFixed(2) : "0.00"
-    );
+  combined.length ? odds.toFixed(2) : "0.00"
+);
+
+return "success";
 
   } catch (err) {
-    console.error("Generator error:", err);
-    setResults([]);
-    setTotalOdds("0.00");
-  } finally {
-    setLoading(false);
-  }
+  console.error("Generator error:", err);
+  setResults([]);
+  setTotalOdds("0.00");
+  return "error";
+} finally {
+  setLoading(false);
+}
 };
 
 
