@@ -153,6 +153,32 @@ return (
   className="relative z-10 mt-10 bg-gray-900 border border-gray-700 rounded-xl p-6 shadow-lg hover:shadow-[0_0_20px_rgba(34,197,94,0.4)] transition space-y-4"
 >
 
+{/* Upcoming Matches Notice */}
+<div className="flex items-start gap-2.5 rounded-lg border border-emerald-500/15 bg-emerald-500/[0.04] px-3 py-2.5">
+  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-emerald-500/10">
+    <svg
+      className="h-4 w-4 text-emerald-400"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={1.8}
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 7v5l3 2" />
+    </svg>
+  </div>
+
+  <div className="min-w-0">
+    <p className="text-[10px] font-bold tracking-[0.12em] text-emerald-400">
+      UPCOMING MATCHES ONLY
+    </p>
+    <p className="mt-0.5 text-[11px] leading-relaxed text-gray-400">
+      Predictions are generated only for matches that haven't kicked off.
+      Already-started matches are automatically excluded.
+    </p>
+  </div>
+</div>
+
 <Filters
   filters={filters}
   setFilters={setFilters}
