@@ -117,33 +117,60 @@ modelPercentage: m.model_percentage,
   }
 
   /* =========================
-     🏆 AVAILABLE LEAGUES
-  ========================== */
-  useEffect(() => {
-    if (!filters.dates.length) {
-      setAvailableLeagues([]);
-      return;
-    }
+   🏆 AVAILABLE LEAGUES
+========================== */
+useEffect(() => {
+  if (!filters.dates.length) {
+    setAvailableLeagues([]);
+    return;
+  }
 
+  const updateAvailableLeagues = () => {
     const leagueMap: Record<string, { name: string; count: number }> = {};
 
+    const currentTime = Date.now();
+
     matches.forEach((m) => {
-      if (filters.dates.includes(m.date)) {
-        const key = m.league?.trim().toLowerCase();
+      // Only count fixtures on selected dates
+      if (!filters.dates.includes(m.date)) return;
 
-        if (!leagueMap[key]) {
-          leagueMap[key] = {
-            name: m.league.trim(),
-            count: 0,
-          };
-        }
+      // Exclude matches without a valid future kickoff time
+      if (!m.kickoffAt) return;
 
-        leagueMap[key].count++;
+      const kickoffTime = new Date(m.kickoffAt).getTime();
+
+      if (!Number.isFinite(kickoffTime) || kickoffTime <= currentTime) {
+        return;
       }
+
+      const leagueName = m.league?.trim();
+
+      if (!leagueName) return;
+
+      const key = leagueName.toLowerCase();
+
+      if (!leagueMap[key]) {
+        leagueMap[key] = {
+          name: leagueName,
+          count: 0,
+        };
+      }
+
+      leagueMap[key].count++;
     });
 
     setAvailableLeagues(Object.values(leagueMap));
-  }, [filters.dates, matches]);
+  };
+
+  // Calculate immediately
+  updateAvailableLeagues();
+
+  // Refresh counts every minute as matches approach kickoff
+  const interval = setInterval(updateAvailableLeagues, 60_000);
+
+  return () => clearInterval(interval);
+
+}, [filters.dates, matches]);
 
   /* =========================
      ⚡ GENERATE
