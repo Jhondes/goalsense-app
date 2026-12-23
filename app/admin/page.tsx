@@ -981,6 +981,18 @@ const handleLogin = () => {
   }
 };
 
+// ================= PREMIUM STATUS =================
+
+const userPremiumExpiry =
+  userData?.premium_expires_at ||
+  userData?.premium_expires ||
+  null;
+
+const userHasPremium =
+  userData?.is_premium === true &&
+  userPremiumExpiry &&
+  new Date(userPremiumExpiry).getTime() > Date.now();
+
 if (!authorized) {
   return (
     <div
@@ -2115,42 +2127,36 @@ if (!authorized) {
       <p><strong>Email:</strong> {userData.email}</p>
       <p>
   <strong>Status:</strong>{" "}
-  {userData.is_premium === true &&
-  userData.premium_expires_at &&
-  new Date(userData.premium_expires_at) > new Date()
+  {userHasPremium
     ? "Premium ✅"
     : "Expired ❌"}
 </p>
 
-{userData.premium_expires_at && (
+{userPremiumExpiry && (
   <p>
     <strong>Expires:</strong>{" "}
-    {new Date(
-      userData.premium_expires_at
-    ).toLocaleDateString()}
+    {new Date(userPremiumExpiry).toLocaleDateString()}
   </p>
 )}
 
-      {!(
-  userData.is_premium === true &&
-  userData.premium_expires_at &&
-  new Date(userData.premium_expires_at) > new Date()
-) && (
-        <button
-          onClick={grantPremium}
-          style={{
-            marginTop: "10px",
-            padding: "10px",
-            backgroundColor: "#4caf50",
-            color: "white",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
-        >
-          Grant Premium
-        </button>
-      )}
+{!userHasPremium && (
+  <button
+    onClick={grantPremium}
+    style={{
+      marginTop: "10px",
+      padding: "10px",
+      backgroundColor: "#4caf50",
+      color: "white",
+      border: "none",
+      borderRadius: "5px",
+      cursor: "pointer",
+    }}
+  >
+    Grant Premium
+  </button>
+)}
+
+
     </div>
   )}
 </div>
