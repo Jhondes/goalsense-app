@@ -663,10 +663,15 @@ Close
             No Upcoming Matches
           </h3>
 
-          <p className="mt-1 text-xs leading-relaxed text-gray-400">
-  There are no available fixtures for your selected date.
-  Try selecting the next available date to explore upcoming fixtures in the GoalSense Vault.
-</p>
+          <div>
+  <p className="mt-1 text-xs leading-relaxed text-gray-400">
+    There are no available fixtures for your selected date.
+  </p>
+
+  <p className="mt-2 text-xs leading-relaxed font-medium text-emerald-400">
+    Try selecting the next available date to explore upcoming fixtures in the GoalSense Vault.
+  </p>
+</div>
         </div>
       </div>
 
