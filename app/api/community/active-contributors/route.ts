@@ -12,7 +12,7 @@ type ActivityRow = {
 };
 
 async function fetchAllActivity(
-  supabase: ReturnType<typeof createClient>,
+  supabase: any,
   table: "prediction_votes" | "prediction_comments"
 ): Promise<ActivityRow[]> {
   const rows: ActivityRow[] = [];
