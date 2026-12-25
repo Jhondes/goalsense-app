@@ -522,7 +522,7 @@ if (voting) return;
     </div>
 
     <span className="text-xs text-gray-400">
-      {activeContributorCount} active
+      {activeContributorCount} contributors
     </span>
   </div>
 
