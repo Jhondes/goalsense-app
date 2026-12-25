@@ -664,8 +664,9 @@ Close
           </h3>
 
           <p className="mt-1 text-xs leading-relaxed text-gray-400">
-            No eligible fixtures are available right now. Please check back later.
-          </p>
+  There are no available fixtures for your selected date.
+  Try selecting the next available date to explore upcoming fixtures in the GoalSense Vault.
+</p>
         </div>
       </div>
 
