@@ -30,6 +30,13 @@ type VoteCounts = {
   down: number;
 };
 
+type ActiveContributor = {
+  username: string;
+  votes: number;
+  comments: number;
+  total: number;
+};
+
 function getLocalDate() {
   const now = new Date();
 
@@ -82,6 +89,9 @@ export default function CommunityPicksPage() {
   const [loading, setLoading] = useState(true);
   const [voting, setVoting] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [contributors, setContributors] = useState<ActiveContributor[]>([]);
+const [activeContributorCount, setActiveContributorCount] = useState(0);
+const [contributorsLoading, setContributorsLoading] = useState(true);
 
   // AUTHENTICATION
   useEffect(() => {
@@ -236,6 +246,34 @@ const fetchCommentCounts = useCallback(async () => {
 useEffect(() => {
   fetchCommentCounts();
 }, [fetchCommentCounts]);
+// FETCH MOST ACTIVE USERS
+const fetchActiveContributors = useCallback(async () => {
+  setContributorsLoading(true);
+
+  try {
+    const response = await fetch(
+      "/api/community/active-contributors",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to load contributors");
+    }
+
+    const data = await response.json();
+
+    setContributors(data.contributors || []);
+    setActiveContributorCount(data.activeContributorCount || 0);
+  } catch (error) {
+    console.error("Contributor loading error:", error);
+  } finally {
+    setContributorsLoading(false);
+  }
+}, []);
+
+useEffect(() => {
+  fetchActiveContributors();
+}, [fetchActiveContributors]);
 
   // VOTING
   const handleVote = async (
@@ -468,6 +506,73 @@ if (voting) return;
           </div>
 
         </div>
+
+
+{/* COMMUNITY CHAMPIONS */}
+<div className="bg-gray-900 border border-gray-800 rounded-xl p-4 sm:p-5 space-y-4">
+  <div className="flex items-center justify-between">
+    <div className="flex items-center gap-2">
+      <Trophy className="text-emerald-400" size={20} />
+      <div>
+        <h2 className="font-bold text-base">Community Champions</h2>
+        <p className="text-xs text-gray-400">
+          Our most active community members
+        </p>
+      </div>
+    </div>
+
+    <span className="text-xs text-gray-400">
+      {activeContributorCount} active
+    </span>
+  </div>
+
+  {contributorsLoading ? (
+    <p className="text-sm text-gray-400 text-center py-4">
+      Loading community champions...
+    </p>
+  ) : contributors.length === 0 ? (
+    <p className="text-sm text-gray-400 text-center py-4">
+      No contributor activity yet.
+    </p>
+  ) : (
+    <div className="space-y-2">
+      {contributors.map((person, index) => (
+        <div
+          key={person.username}
+          className="flex items-center justify-between gap-3 bg-gray-800/60 rounded-lg px-3 py-3"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <span className={`font-bold text-sm w-6 text-center ${
+              index === 0
+                ? "text-yellow-400"
+                : index === 1
+                ? "text-gray-300"
+                : index === 2
+                ? "text-amber-600"
+                : "text-gray-500"
+            }`}>
+              #{index + 1}
+            </span>
+
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-white truncate">
+                {person.username}
+              </p>
+              <p className="text-[11px] text-gray-400">
+                {person.votes} votes · {person.comments} comments
+              </p>
+            </div>
+          </div>
+
+          <span className="text-emerald-400 font-bold text-sm whitespace-nowrap">
+            {person.total} activity
+          </span>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
+
 
         {/* DATE AND FILTERS */}
         <div className="bg-gray-900 border border-gray-800 rounded-xl p-3 sm:p-4 space-y-4">
