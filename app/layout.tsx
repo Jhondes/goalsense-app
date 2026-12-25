@@ -6,6 +6,7 @@ import WebsiteSchema from "./website-schema";
 import WebApplicationSchema from "./webapplication-schema";
 import AppLoader from "@/components/AppLoader";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import ChristmasSnow from "@/components/ChristmasSnow";
 
 
 export const metadata: Metadata = {
@@ -65,6 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-black text-white antialiased">
+        <ChristmasSnow />
         <OrganizationSchema />
         <WebsiteSchema />
         <WebApplicationSchema />

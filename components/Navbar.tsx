@@ -27,14 +27,46 @@ export default function Navbar() {
           onClick={() => setMenuOpen(false)}
           className="flex shrink-0 items-center gap-2"
         >
-          <Image
-            src="/logomain.png"
-            alt="GoalSense"
-            width={50}
-            height={50}
-            className="h-10 w-10 object-contain drop-shadow-[0_0_6px_rgba(16,185,129,0.35)] sm:h-12 sm:w-12"
-            priority
-          />
+          
+<div className="relative h-10 w-10 shrink-0 sm:h-12 sm:w-12">
+  <Image
+    src="/logomain.png"
+    alt="GoalSense"
+    width={50}
+    height={50}
+    className="h-full w-full object-contain drop-shadow-[0_0_6px_rgba(16,185,129,0.35)]"
+    priority
+  />
+
+  {/* Christmas Santa Hat */}
+  <svg
+    viewBox="0 0 40 32"
+    className="pointer-events-none absolute -right-1 -top-3 z-10 w-8 sm:-right-1.5 sm:-top-3.5 sm:w-9"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M5 23 C9 13 17 5 29 3 C27 10 31 17 35 21 Z"
+      fill="#DC2626"
+      stroke="#991B1B"
+      strokeWidth="1"
+    />
+    <path
+      d="M5 23 C13 19 26 17 35 21 L37 26 C26 22 14 25 6 28 Z"
+      fill="#FFFFFF"
+      stroke="#D1D5DB"
+      strokeWidth="1"
+    />
+    <circle
+      cx="29"
+      cy="3"
+      r="4"
+      fill="#FFFFFF"
+      stroke="#D1D5DB"
+      strokeWidth="0.8"
+    />
+  </svg>
+</div>
+
 
           <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-xl font-extrabold text-transparent">
             GoalSense
