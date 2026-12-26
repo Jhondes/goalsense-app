@@ -35,7 +35,7 @@ export default function BackgroundBalls() {
     );
 
     const isMobile = window.matchMedia("(max-width: 640px)").matches;
-    const ballCount = isMobile ? 12 : 25;
+    const ballCount = isMobile ? 18 : 25;
 
     const glowColors = [
       "#10b981",
@@ -81,7 +81,7 @@ export default function BackgroundBalls() {
       return {
         top: Math.random() * 95 + "%",
         left: Math.random() * 95 + "%",
-        opacity: 0.04 + Math.random() * 0.07,
+        opacity: 0.07 + Math.random() * 0.08,
         size,
         glow:
           glowColors[
