@@ -31,14 +31,13 @@ export default function Home() {
 
       <div className="relative overflow-hidden">
 
+        {/* Animated Background */}
+        <BackgroundBalls />
 
         <main className="relative z-10 px-4 py-6 sm:p-6 max-w-4xl mx-auto space-y-12 md:space-y-16">
 
           {/* HERO SECTION */}
-<section className="relative overflow-hidden text-center space-y-6 py-20">
-  <BackgroundBalls />
-
-  <div className="relative z-10">
+          <section className="text-center space-y-6 py-20">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-green-400 via-cyan-400 to-purple-500 bg-clip-text text-transparent">
               GoalSense.
             </h1>
@@ -70,7 +69,6 @@ export default function Home() {
 </Link>
 
 </div>
-  </div>
 </section>
 
 {/* COMPACT GOALSENSE INSIGHTS */}
