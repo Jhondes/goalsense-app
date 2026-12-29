@@ -19,6 +19,7 @@ import ResponsibleGaming from "@/components/ResponsibleGaming";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Brain, Activity, UsersRound } from "lucide-react";
+import PerformancePreview from "@/components/PerformancePreview";
 
 
 
@@ -132,6 +133,11 @@ export default function Home() {
   </Link>
 </section>
 
+
+{/* COMPACT GOALSENSE PERFORMANCE */}
+<section className="relative z-10">
+  <PerformancePreview />
+</section>
 
 
           {/* ===========================
