@@ -119,7 +119,7 @@ export default function PerformancePreview() {
   return (
     <Link
       href="/insights/performance"
-      className="group relative block overflow-hidden rounded-xl border border-emerald-500/20 bg-gradient-to-r from-[#10251a] via-[#0b1711] to-[#080d0b] px-4 py-3 transition-all duration-300 hover:border-emerald-400/50 hover:shadow-lg hover:shadow-emerald-500/5 sm:px-5"
+      className="group relative block overflow-hidden rounded-xl border border-emerald-500/20 bg-gradient-to-r from-[#10251a] via-[#0b1711] to-[#080d0b] px-4 py-3 transition-all duration-300 hover:border-emerald-400/50 hover:shadow-lg hover:shadow-emerald-500/5 active:scale-[0.99] sm:px-5"
     >
       <div className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-emerald-500/[0.08] blur-3xl" />
 
@@ -166,6 +166,18 @@ export default function PerformancePreview() {
           <span className="hidden sm:inline">View Results</span>
           <ArrowRight size={15} />
         </div>
+      </div>
+
+      {/* MOBILE CALL TO ACTION */}
+      <div className="relative mt-3 flex items-center justify-between border-t border-emerald-500/15 pt-2 sm:hidden">
+        <span className="text-[10px] font-extrabold tracking-wider text-emerald-400">
+          VIEW FULL PERFORMANCE
+        </span>
+
+        <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-400">
+          Explore Results
+          <ArrowRight size={13} />
+        </span>
       </div>
     </Link>
   );
