@@ -162,10 +162,10 @@ export default function PerformancePreview() {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 text-[10px] font-bold text-emerald-400 transition-transform group-hover:translate-x-1 sm:text-xs">
-          <span className="hidden sm:inline">View Results</span>
-          <ArrowRight size={15} />
-        </div>
+        <div className="hidden shrink-0 items-center gap-1 text-[10px] font-bold text-emerald-400 transition-transform group-hover:translate-x-1 sm:flex sm:text-xs">
+  View Results
+  <ArrowRight size={15} />
+</div>
       </div>
 
       {/* MOBILE CALL TO ACTION */}
