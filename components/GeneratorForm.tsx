@@ -630,60 +630,157 @@ Close
 
 )}
 
+
 {showNoMatchesModal && (
   <div
-    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm px-4"
+    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 backdrop-blur-md px-4"
     onClick={() => setShowNoMatchesModal(false)}
   >
     <div
-      className="w-full max-w-sm rounded-xl border border-emerald-500/20 bg-gray-950 p-5 shadow-[0_0_35px_rgba(16,185,129,0.12)] animate-[fadeIn_.2s_ease]"
+      className="w-full max-w-[350px] rounded-2xl border border-emerald-500/20 bg-[#030711] p-5 shadow-[0_0_40px_rgba(16,185,129,0.10)] animate-[fadeIn_.2s_ease]"
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-bold tracking-widest text-emerald-400">
+      {/* Header */}
+      <div className="mb-5 flex items-center justify-between">
+        <span className="text-[11px] font-bold tracking-[0.18em] text-emerald-400">
           GOALSENSE
         </span>
 
         <button
           onClick={() => setShowNoMatchesModal(false)}
-          className="text-gray-500 hover:text-white transition"
+          className="text-gray-500 transition hover:text-white"
           aria-label="Close"
         >
           ✕
         </button>
       </div>
 
-      <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
-          <span className="text-xl">📅</span>
-        </div>
+      {/* Main message */}
+      <div className="mb-5">
+        <h3 className="text-lg font-semibold tracking-tight text-white">
+          No matches for this date
+        </h3>
 
-        <div>
-          <h3 className="text-base font-semibold text-white">
-            No Upcoming Matches
-          </h3>
-
-          <div>
-  <p className="mt-1 text-xs leading-relaxed text-gray-400">
-    There are no available fixtures for your selected date.
-  </p>
-
-  <p className="mt-2 text-xs leading-relaxed font-medium text-emerald-400">
-    Try selecting the next available date to explore upcoming fixtures in the GoalSense Vault.
-  </p>
-</div>
-        </div>
+        <p className="mt-1.5 text-sm leading-relaxed text-gray-400">
+          There are no available fixtures for your selected date.
+        </p>
       </div>
 
+      {/* Explore another date */}
       <button
-        onClick={() => setShowNoMatchesModal(false)}
-        className="mt-5 w-full rounded-lg bg-emerald-500 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-400"
+        onClick={() => {
+  setShowNoMatchesModal(false);
+
+  setTimeout(() => {
+    document.getElementById("date-filter")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  }, 150);
+}}
+        className="group w-full rounded-xl border border-emerald-500/15 bg-emerald-500/[0.06] p-3.5 text-left transition hover:border-emerald-500/35 hover:bg-emerald-500/[0.10]"
       >
-        Got it
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
+            <svg
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.7}
+            >
+              <rect x="3" y="5" width="18" height="16" rx="2" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M16 3v4M8 3v4M3 10h18"
+              />
+            </svg>
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-white">
+              Explore another date
+            </p>
+            <p className="mt-0.5 text-xs text-gray-400">
+              More fixtures could be available on another day.
+            </p>
+          </div>
+
+          <svg
+            className="h-4 w-4 shrink-0 text-emerald-400 transition-transform group-hover:translate-x-1"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M5 12h14m-6-6 6 6-6 6"
+            />
+          </svg>
+        </div>
       </button>
+
+      {/* Divider */}
+      <div className="my-4 flex items-center gap-3">
+        <div className="h-px flex-1 bg-gray-800" />
+        <span className="text-[9px] font-semibold tracking-[0.16em] text-gray-500">
+          WHILE YOU WAIT
+        </span>
+        <div className="h-px flex-1 bg-gray-800" />
+      </div>
+
+      {/* Football Quiz */}
+      <a
+        href="/insights/football-quiz"
+        className="group flex items-center gap-3 rounded-xl p-2 transition hover:bg-white/[0.04]"
+      >
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
+          <svg
+            className="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={1.7}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M9.5 9a2.5 2.5 0 1 1 4.3 1.75c-1.05 1.05-1.8 1.5-1.8 3.25M12 17.5h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
+            />
+          </svg>
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-white transition group-hover:text-emerald-400">
+            Football Knowledge Quiz
+          </p>
+          <p className="mt-0.5 text-xs text-gray-400">
+            Put your football knowledge to the test.
+          </p>
+        </div>
+
+        <svg
+          className="h-4 w-4 shrink-0 text-gray-500 transition group-hover:translate-x-1 group-hover:text-emerald-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={1.8}
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M7 17 17 7M7 7h10v10"
+          />
+        </svg>
+      </a>
+
     </div>
   </div>
 )}
+
 
 <FloatingSlip
   results={results}

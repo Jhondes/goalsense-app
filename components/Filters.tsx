@@ -103,10 +103,10 @@ export default function Filters({
     <div className="space-y-4 relative">
 
       {/* DATE */}
-      <div>
-        <h3 className="text-sm font-semibold text-gray-300 mb-2">
-          Select Date
-        </h3>
+<div id="date-filter">
+  <h3 className="text-sm font-semibold text-gray-300 mb-2">
+    Select Date
+  </h3>
 
         <div className="grid grid-cols-5 gap-2">
           {nextFiveDays.map((date) => {
