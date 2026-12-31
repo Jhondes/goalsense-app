@@ -661,9 +661,9 @@ Close
           No matches for this date
         </h3>
 
-        <p className="mt-1.5 text-sm leading-relaxed text-gray-400">
-          There are no available fixtures for your selected date.
-        </p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-gray-400">
+  There are no available fixtures for your selected date.
+</p>
       </div>
 
       {/* Explore another date */}
