@@ -20,6 +20,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Brain, Activity, UsersRound } from "lucide-react";
 import PerformancePreview from "@/components/PerformancePreview";
+import NewYearCelebration from "@/components/NewYearCelebration";
 
 
 
@@ -28,6 +29,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
+      <NewYearCelebration />
       <ResponsibleGamingBanner />
 
       <div className="relative overflow-hidden">
