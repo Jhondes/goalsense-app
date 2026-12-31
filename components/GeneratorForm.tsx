@@ -658,11 +658,11 @@ Close
       {/* Main message */}
       <div className="mb-5">
         <h3 className="text-lg font-semibold tracking-tight text-white">
-          No matches for this date
+          No Upcoming Matches
         </h3>
 
         <p className="mt-1.5 text-[13px] leading-relaxed text-gray-400">
-  There are no available fixtures for your selected date.
+  There are no upcoming fixtures available for your selected date. Please select another date to explore available matches.
 </p>
       </div>
 
@@ -703,7 +703,7 @@ Close
               Explore another date
             </p>
             <p className="mt-0.5 text-xs text-gray-400">
-              More fixtures could be available on another day.
+              More upcoming fixtures may be available on another day.
             </p>
           </div>
 
