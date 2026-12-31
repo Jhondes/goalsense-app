@@ -27,11 +27,11 @@ const VIDEOS = [
     available: true,
   },
   {
-    title: "Platform Overview",
-    videoId: "",
+    title: "NO GAMES ON GOALSENSE? Don't Leave Yet! ⚽ Play the Football Quiz Instead!",
+    videoId: "K3Bm5wgP-JM",
     number: "03",
     category: "Getting Started",
-    available: false,
+    available: true,
   },
   {
     title: "Understanding GoalSense Features",
